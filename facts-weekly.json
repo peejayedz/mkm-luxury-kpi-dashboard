@@ -6,9 +6,9 @@
     "from_ms": 1795323600000,
     "to_ms": 1795928400000
   },
-  "computed_at_ms": 1795949972000,
-  "generated_at_ms": 1795949971906,
-  "data_as_of": "Nov 29, 2026, 5:59 AM",
+  "computed_at_ms": 1795978856205,
+  "generated_at_ms": 1795978856080,
+  "data_as_of": "Nov 29, 2026, 2:00 PM",
   "data_age_hours": 0,
   "names_and_spend_unlocked": false,
   "leads": {
@@ -82,16 +82,16 @@
     }
   },
   "mls_offers_lois": {
-    "sent": 10,
+    "sent": 13,
     "prev_period": 0,
     "by_status": {
+      "Sent": 7,
+      "Dead": 4,
       "Rejected": 1,
-      "Sent": 5,
-      "Dead": 3,
       "Countered": 1
     },
     "open_now": {
-      "Sent": 5,
+      "Sent": 7,
       "Countered": 1
     },
     "list": "locked (no passphrase)"
@@ -161,7 +161,7 @@
     "going_well": [
       "Contact ratio is 100% (2 of 2), well ahead of the 80% goal.",
       "Contact → offer is 50% (1 of 2), well ahead of the 40% goal.",
-      "10 MLS offers (LOIs) were sent.",
+      "13 MLS offers (LOIs) were sent.",
       "1 team test was kept out of the numbers."
     ],
     "needs_attention": [

@@ -6,9 +6,9 @@
     "from_ms": 1795842000000,
     "to_ms": 1795928400000
   },
-  "computed_at_ms": 1795949971959,
-  "generated_at_ms": 1795949971906,
-  "data_as_of": "Nov 29, 2026, 5:59 AM",
+  "computed_at_ms": 1795978856149,
+  "generated_at_ms": 1795978856080,
+  "data_as_of": "Nov 29, 2026, 2:00 PM",
   "data_age_hours": 0,
   "names_and_spend_unlocked": false,
   "leads": {
@@ -80,11 +80,14 @@
     }
   },
   "mls_offers_lois": {
-    "sent": 0,
+    "sent": 3,
     "prev_period": 1,
-    "by_status": {},
+    "by_status": {
+      "Sent": 2,
+      "Dead": 1
+    },
     "open_now": {
-      "Sent": 5,
+      "Sent": 7,
       "Countered": 1
     },
     "list": "locked (no passphrase)"
@@ -107,7 +110,9 @@
   "not_counted_list": [],
   "missed_calls": [],
   "dashboard_summary": {
-    "going_well": [],
+    "going_well": [
+      "3 MLS offers (LOIs) were sent."
+    ],
     "needs_attention": [
       "No new leads came in during these dates."
     ],

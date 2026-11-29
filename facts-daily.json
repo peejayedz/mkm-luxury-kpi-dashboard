@@ -1,19 +1,19 @@
 {
   "period": {
     "mode": "daily",
-    "label": "Nov 27, 2026",
+    "label": "Nov 28, 2026",
     "timezone": "US/Eastern",
-    "from_ms": 1795755600000,
-    "to_ms": 1795842000000
+    "from_ms": 1795842000000,
+    "to_ms": 1795928400000
   },
-  "computed_at_ms": 1795919916871,
-  "generated_at_ms": 1795919916812,
-  "data_as_of": "Nov 28, 2026, 9:38 PM",
+  "computed_at_ms": 1795949971959,
+  "generated_at_ms": 1795949971906,
+  "data_as_of": "Nov 29, 2026, 5:59 AM",
   "data_age_hours": 0,
   "names_and_spend_unlocked": false,
   "leads": {
     "new": 0,
-    "prev_period": 2,
+    "prev_period": 0,
     "by_source": {},
     "not_counted": 0
   },
@@ -80,11 +80,9 @@
     }
   },
   "mls_offers_lois": {
-    "sent": 1,
+    "sent": 0,
     "prev_period": 1,
-    "by_status": {
-      "Rejected": 1
-    },
+    "by_status": {},
     "open_now": {
       "Sent": 5,
       "Countered": 1
@@ -109,9 +107,7 @@
   "not_counted_list": [],
   "missed_calls": [],
   "dashboard_summary": {
-    "going_well": [
-      "1 MLS offer (LOI) was sent."
-    ],
+    "going_well": [],
     "needs_attention": [
       "No new leads came in during these dates."
     ],

@@ -1,5 +1,5 @@
-import { CONFIG } from './config.mjs?v=v3k';
-import { OTHER_REP, SOURCES, prepare, attachMoney, spendInRange, computeAll, sourceScorecard, repScorecard, funnel, executiveSummary, sources, presetRange, customRange, previousRange, fmtDate, todayParts } from './kpi-core.mjs?v=v3k';
+import { CONFIG } from './config.mjs?v=v3l';
+import { OTHER_REP, SOURCES, prepare, attachMoney, spendInRange, computeAll, sourceScorecard, repScorecard, funnel, executiveSummary, sources, presetRange, customRange, previousRange, fmtDate, todayParts } from './kpi-core.mjs?v=v3l';
 
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -504,6 +504,11 @@ function openNews() {
 }
 
 // ---------- boot ----------
+function syncInfo() {
+  if (!RAW) return;
+  const mins = Math.round((Date.now() - RAW.generatedAt) / 60000);
+  $('#syncInfo').textContent = `Last synced ${mins < 1 ? 'just now' : mins < 60 ? mins + ' min ago' : fmtDate(RAW.generatedAt, RAW.timezone)} · ${RAW.leads.length} leads in GHL`;
+}
 async function load() {
   if (window.__MKM_DATA__) RAW = window.__MKM_DATA__;
   else {
@@ -513,8 +518,7 @@ async function load() {
   }
   P = prepare(RAW, { hiddenReps: CONFIG.hiddenReps, businessHours: CONFIG.businessHours, excludeTags: CONFIG.excludeTags, teamContacts: CONFIG.teamContacts });
   if (PII) attachMoney(P, PII.money || null);
-  const mins = Math.round((Date.now() - RAW.generatedAt) / 60000);
-  $('#syncInfo').textContent = `Last synced ${mins < 1 ? 'just now' : mins < 60 ? mins + ' min ago' : fmtDate(RAW.generatedAt, RAW.timezone)} · ${RAW.leads.length} leads in GHL`;
+  syncInfo();
   $('#tzName').textContent = RAW.timezone;
   $('#warn').hidden = !(RAW.warnings || []).length;
   if (RAW.warnings?.length) {
@@ -554,5 +558,26 @@ async function boot() {
     catch (err) { $('#syncInfo').textContent = err.message; }
     finally { $('#refreshBtn').disabled = false; }
   };
+  // v3l: an open tab keeps itself current (Mario saw a tab loaded before Monday's lead came in).
+  // Every 10 minutes, and when the tab comes back into view after 5+ minutes, reload data.json;
+  // redraw only if the data changed or the day rolled over. Skipped while a list or dialog is open.
+  let lastLoad = Date.now(), lastDay = new Date().toDateString();
+  const autoRefresh = async () => {
+    if (document.hidden || document.querySelector('dialog[open]') || $('#refreshBtn').disabled || !RAW) return;
+    try {
+      const prev = RAW.generatedAt;
+      await load(); lastLoad = Date.now();
+      const day = new Date().toDateString();
+      if (RAW.generatedAt !== prev || day !== lastDay) {
+        lastDay = day;
+        if (KEY) setPII(await decryptWith(KEY).catch(() => null));
+        lockUi(); setupFilters(); render();
+      }
+    } catch { /* keep showing what we have; the next try may work */ }
+  };
+  setInterval(autoRefresh, 10 * 60e3);
+  setInterval(syncInfo, 60e3);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && Date.now() - lastLoad > 5 * 60e3) autoRefresh(); });
+  window.__mkmAutoRefresh = autoRefresh; // for testing
 }
 boot();

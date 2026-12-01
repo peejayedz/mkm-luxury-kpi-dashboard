@@ -6,9 +6,9 @@
     "from_ms": 1795496400000,
     "to_ms": 1796101200000
   },
-  "computed_at_ms": 1796116467993,
-  "generated_at_ms": 1796116467890,
-  "data_as_of": "Dec 1, 2026, 4:14 AM",
+  "computed_at_ms": 1796116505384,
+  "generated_at_ms": 1796116505263,
+  "data_as_of": "Dec 1, 2026, 4:15 AM",
   "data_age_hours": 0,
   "names_and_spend_unlocked": false,
   "leads": {
@@ -82,19 +82,30 @@
     }
   },
   "mls_offers_lois": {
-    "sent": 16,
-    "prev_period": 0,
-    "by_status": {
-      "Sent": 7,
-      "Countered": 4,
-      "Rejected": 3,
-      "Dead": 2
+    "sent": 23,
+    "prev_period": 1,
+    "sent_this_period_now": {
+      "countered": 4,
+      "accepted": 0,
+      "rejected": 5,
+      "waiting": 14
     },
-    "open_now": {
-      "Sent": 7,
-      "Countered": 4
+    "replies_this_period": {
+      "countered": 5,
+      "accepted": 0,
+      "rejected": 5
     },
-    "list": "locked (no passphrase)"
+    "replies_prev_period": {
+      "countered": 0,
+      "accepted": 0,
+      "rejected": 0
+    },
+    "waiting_now_all": 14,
+    "countered_open_now": 5,
+    "total_offered": "locked (no passphrase)",
+    "list": "locked (no passphrase)",
+    "replies_list": "locked (no passphrase)",
+    "counters_open": "locked (no passphrase)"
   },
   "pipeline_now": {
     "engaged": 3,
@@ -179,7 +190,7 @@
     "going_well": [
       "Contact ratio is 100% (3 of 3), well ahead of the 80% goal.",
       "Missed call rate is 0% (0 of 2), well ahead of the ≤ 10% goal.",
-      "16 MLS offers (LOIs) were sent.",
+      "23 MLS offers (LOIs) were sent.",
       "1 team test was kept out of the numbers."
     ],
     "needs_attention": [

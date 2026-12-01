@@ -238,7 +238,7 @@ export function attachMoney(P, money) {
     l.dealValue = d ? (d.value ?? null) : null;
     l.offerAmount = d ? (d.offer ?? null) : null;
   }
-  for (const o of P.mlsOffers || []) Object.assign(o, { address: '', offer: null, list: null, sentBy: '' }, money?.mlsOffers?.[o.id] || {});
+  for (const o of P.mlsOffers || []) Object.assign(o, { address: '', offer: null, list: null, sentBy: '', counter: null }, money?.mlsOffers?.[o.id] || {});
   return P;
 }
 
@@ -337,6 +337,9 @@ export function computeAll(P, f, tz = P.timezone) {
     loiOffered: { ...money(!loiScope || locked ? null : lois.reduce((s, o) => s + (o.offer || 0), 0)), unit: '$', rows: lois, kind: 'mls', notScoped: !loiScope },
     loiCountered: { value: loiScope ? lois.filter(o => o.status === 'Countered').length : null, rows: lois.filter(o => o.status === 'Countered'), kind: 'mls', notScoped: !loiScope },
     loiAccepted: { value: loiScope ? lois.filter(o => /^(accepted|under contract)$/i.test(o.status)).length : null, rows: lois.filter(o => /^(accepted|under contract)$/i.test(o.status)), kind: 'mls', notScoped: !loiScope },
+    // v3k (Nov 30 call): rejected = turned down or taken off the list; waiting = sent, no answer yet.
+    loiRejected: { value: loiScope ? lois.filter(o => /^(rejected|dead)$/i.test(o.status)).length : null, rows: lois.filter(o => /^(rejected|dead)$/i.test(o.status)), kind: 'mls', notScoped: !loiScope },
+    loiWaiting: { value: loiScope ? lois.filter(o => /^sent$/i.test(o.status)).length : null, rows: lois.filter(o => /^sent$/i.test(o.status)), kind: 'mls', notScoped: !loiScope },
     newLeads: { value: cohort.length, rows: cohort, kind: 'lead' },
     speedToLead: { value: avg(dialed.map(l => l.stlBiz)), unit: 'min', rows: [...notDialed, ...[...dialed].sort((a, b) => b.stlBiz - a.stlBiz), ...bookedFirstRows], kind: 'stl', lowerIsBetter: true },
     afterLeads: { value: after.length, rows: after, kind: 'stl' },

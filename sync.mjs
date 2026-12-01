@@ -4,7 +4,7 @@
 import { writeFileSync } from 'node:fs';
 import { webcrypto as crypto } from 'node:crypto';
 import { CONFIG } from './config.mjs';
-import { canonicalSource } from './kpi-core.mjs';
+import { canonicalSource, zonedMidnight } from './kpi-core.mjs';
 
 const TOKEN = process.env.GHL_TOKEN;
 const PASS = process.env.DASHBOARD_PASSPHRASE;
@@ -102,6 +102,25 @@ const appointments = [];
   }
 }
 
+// ---------- v3k: calls Ann makes from her cell ----------
+// Same setup as Premier Builders: Ann adds the tag `called from cell`; a GHL workflow stamps the contact
+// field "Cell Call Time" (YYYY-M-D H:M, account time zone). That time counts as a call (speed to lead,
+// called / not called), but not as a conversation. Missing field = nothing changes.
+const contactFields = await optional('contact custom fields', async () => {
+  const r = await ghl(`/locations/${LOC}/customFields`, { model: 'contact' });
+  return r.customFields || [];
+}, []);
+const cellField = contactFields.find(f => /cell.?call/i.test(f.name || ''));
+console.log(`Contact field Cell Call Time: ${cellField ? 'found' : 'not found'}`);
+function cellCallAt(c) {
+  if (!cellField) return null;
+  const cf = (c.customFields || c.customField || []).find(x => x.id === cellField.id || x.fieldId === cellField.id);
+  const m = String(cf?.value ?? cf?.fieldValue ?? '').trim().match(/^(\d{4})-(\d{1,2})-(\d{1,2})[ T]+(\d{1,2}):(\d{1,2})/);
+  if (!m) return null;
+  return zonedMidnight(+m[1], +m[2], +m[3], timezone) + (+m[4]) * 36e5 + (+m[5]) * 6e4;
+}
+let cellUsed = 0;
+
 // ---------- normalise ----------
 const isCall = m => /CALL/i.test(m.messageType || '') || m.type === 1;
 const callStatus = m => String(m.meta?.call?.status || m.status || '').toLowerCase();
@@ -131,7 +150,13 @@ const leads = opps.map(o => {
   const arrived = firstIn ? firstIn._t : null;
   const base = arrived ?? created;
   const after = msgs.filter(m => m._t >= base - 60e3);
-  const firstDial = after.find(m => isCall(m) && m.direction === 'outbound');
+  let firstDial = after.find(m => isCall(m) && m.direction === 'outbound');
+  // v3k: a cell call (tag `called from cell`) counts as the first call when it's earlier than any GHL call.
+  const cellAt = cellCallAt(c);
+  let cellCall = false;
+  if (cellAt && cellAt >= base - 60e3 && cellAt <= base + 7 * 864e5 && (!firstDial || cellAt < firstDial._t)) {
+    firstDial = { _t: cellAt, userId: o.assignedTo || null, direction: 'outbound', cell: true }; cellCall = true; cellUsed++;
+  }
   const contactEvt = after.find(m =>
     (isCall(m) && callStatus(m) === 'completed' && callDuration(m) >= 60) ||
     (!isCall(m) && m.direction === 'inbound' && !STOP_RE.test(m.body || '') && !/activity|email_open|click/i.test(m.messageType || '')));
@@ -146,6 +171,7 @@ const leads = opps.map(o => {
   if (firstDial) stl = Math.max(0, Math.round((firstDial._t - base) / 60000));
   if (contactEvt && isCall(contactEvt) && contactEvt.direction === 'inbound' && (!firstDial || contactEvt._t < firstDial._t)) stl = 0;
   const dials = after.filter(m => isCall(m) && m.direction === 'outbound');
+  if (cellCall) dials.push(firstDial);
   for (const m of msgs.filter(isCall)) {
     callsOut.push({ id: m.id, contactId: cid, leadId: o.id, at: m._t, direction: m.direction, status: callStatus(m), duration: callDuration(m), userId: m.userId || null });
   }
@@ -169,9 +195,11 @@ const leads = opps.map(o => {
     contactedAt: contactEvt ? contactEvt._t : null,
     contactMethod,
     dialCount: dials.length,
+    cellCall,
     tags: (c.tags || o.contact?.tags || []).map(t => String(t).toLowerCase()),
   };
 });
+console.log(`Cell calls (tag): ${cellUsed} used`);
 // de-duplicate calls (a contact with two opportunities)
 const seen = new Set();
 const callList = callsOut.filter(c => (seen.has(c.id) ? false : (seen.add(c.id), true)));
@@ -277,14 +305,16 @@ if (botId) {
   await optional('Bot Log: MLS Offers', async () => {
     const { head, rows } = await botTab('MLS Offers', CONFIG.botLog.offersGid);
     const col = re => head.findIndex(h => re.test(h));
-    const iD = col(/^date sent/), iA = col(/^address/), iO = col(/^offer/), iL = col(/^list/), iB = col(/^sent by/), iSt = col(/^status$/), iSd = col(/^status date/);
+    const iD = col(/^date sent/), iA = col(/^address/), iO = col(/^offer/), iL = col(/^list/), iB = col(/^sent by/), iSt = col(/^status$/), iSd = col(/^status date/), iC = col(/^counter/);
     const STATUSES = ['Sent', 'Countered', 'Accepted', 'Rejected', 'Under contract', 'Dead'];
     rows.forEach((r, i) => {
-      const sent = dayKey(r[iD]), status = STATUSES.find(s => s.toLowerCase() === String(r[iSt] ?? '').trim().toLowerCase()) || '';
-      if (!sent || !status) return; // no status yet = not confirmed sent (e.g. waiting on the agent)
+      const status = STATUSES.find(s => s.toLowerCase() === String(r[iSt] ?? '').trim().toLowerCase()) || '';
+      // v3k: a reply logged with no Date sent still counts, dated by its Status date (flagged).
+      const sentLogged = dayKey(r[iD]), sent = sentLogged || dayKey(r[iSd]);
+      if (!sent || !status) return; // no status = not sent (left blank on purpose)
       const id = `mls${i + 2}`; // sheet row number
-      mlsOffers.push({ id, sent, status, statusDate: dayKey(r[iSd]) || sent });
-      mlsPii[id] = { address: String(r[iA] ?? '').trim(), offer: num(r[iO]), list: num(r[iL]), sentBy: String(r[iB] ?? '').trim() };
+      mlsOffers.push({ id, sent, status, statusDate: dayKey(r[iSd]) || sent, ...(sentLogged ? {} : { sentDateMissing: true }) });
+      mlsPii[id] = { address: String(r[iA] ?? '').trim(), offer: num(r[iO]), list: num(r[iL]), sentBy: String(r[iB] ?? '').trim(), counter: iC >= 0 ? num(r[iC]) : null };
     });
   });
 }

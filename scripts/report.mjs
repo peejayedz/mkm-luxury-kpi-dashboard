@@ -65,10 +65,27 @@ const out = {
   appointments: { booked: T.booked.value, show_rate_pct: tile('showRate') },
   sales_from_these_leads: { offers: T.offers.value, contracts: T.contracts.value, closed: T.purchased.value, dead: T.dead.value,
     contact_to_offer_pct: tile('contactToOffer'), offer_to_contract_pct: tile('offerToContract') },
-  mls_offers_lois: { sent: T.lois.value, prev_period: Q.lois.value,
-    by_status: T.lois.rows.reduce((o, x) => ((o[x.status] = (o[x.status] || 0) + 1), o), {}),
-    open_now: (P.mlsOffers || []).filter(o => !['Rejected', 'Dead'].includes(o.status)).reduce((o, x) => ((o[x.status] = (o[x.status] || 0) + 1), o), {}),
-    list: pii ? T.lois.rows.map(o => ({ address: o.address, offer: o.offer, list_price: o.list, sent: o.sent, sent_by: o.sentBy, status: o.status })) : 'locked (no passphrase)' },
+  // v3k (Nov 30 call): Sent / Countered / Accepted / Rejected, still waiting, and the counter price.
+  mls_offers_lois: (() => {
+    const day = d => { const [y, m, dd] = String(d).split('-').map(Number); return zonedMidnight(y, m, dd, tz); };
+    const isRej = s => /^(rejected|dead)$/i.test(s), isAcc = s => /^(accepted|under contract)$/i.test(s);
+    const replies = rr => (P.mlsOffers || []).filter(o => o.status !== 'Sent' && o.statusDate && day(o.statusDate) >= rr.from && day(o.statusDate) < rr.to);
+    const cnt = (rows, fn) => rows.filter(o => fn(o.status)).length;
+    const rc = replies(r), rp = replies(previousRange(r));
+    const row = o => ({ address: o.address, offer: o.offer, list_price: o.list, counter: o.counter, sent: o.sent, sent_date_missing: !!o.sentDateMissing, sent_by: o.sentBy, status: o.status, status_date: o.statusDate });
+    return {
+      sent: T.lois.value, prev_period: Q.lois.value,
+      sent_this_period_now: { countered: T.loiCountered.value, accepted: T.loiAccepted.value, rejected: T.loiRejected.value, waiting: T.loiWaiting.value },
+      replies_this_period: { countered: cnt(rc, s => s === 'Countered'), accepted: cnt(rc, isAcc), rejected: cnt(rc, isRej) },
+      replies_prev_period: { countered: cnt(rp, s => s === 'Countered'), accepted: cnt(rp, isAcc), rejected: cnt(rp, isRej) },
+      waiting_now_all: (P.mlsOffers || []).filter(o => o.status === 'Sent').length,
+      countered_open_now: (P.mlsOffers || []).filter(o => o.status === 'Countered').length,
+      total_offered: pii ? T.loiOffered.value : 'locked (no passphrase)',
+      list: pii ? T.lois.rows.map(row) : 'locked (no passphrase)',
+      replies_list: pii ? rc.map(row) : 'locked (no passphrase)',
+      counters_open: pii ? (P.mlsOffers || []).filter(o => o.status === 'Countered').map(row) : 'locked (no passphrase)',
+    };
+  })(),
   pipeline_now: { engaged: stageCount('Engaged'), warm: stageCount('Warm Leads'), offer_out_perfect_presentation: stageCount('Perfect Presentation'), under_contract: stageCount('Under Contract') },
   voice_ai: RAW.voiceAvailable ? { calls: T.aiCalls.value, transferred: T.aiTransferred.value, booked: T.aiBooked.value, became_lead: T.aiBecameLead.value, under_30s: T.aiShort.value } : 'not available',
   money: pii ? { ad_spend: r1(T.adSpend.value), cost_per_lead: r1(T.costPerLead.value) } : 'locked (no passphrase)',

@@ -37,7 +37,7 @@ const name = l => (pii?.contacts?.[l.contactId]?.name || null);
 const bySource = rows => rows.reduce((o, l) => ((o[l.source] = (o[l.source] || 0) + 1), o), {});
 const tile = (k, src = T) => { const x = src[k]; return x ? { value: r1(x.value), ...(x.den != null ? { num: x.num, den: x.den } : {}) } : null; };
 
-const leads = [...T.newLeads.rows].sort((a, b) => a.createdAt - b.createdAt).map(l => ({
+const leads = [...T.newLeads.rows].sort((a, b) => (a.t0 ?? a.createdAt) - (b.t0 ?? b.createdAt)).map(l => ({
   name: name(l), source: l.source, came_in: (l.t0 || l.createdAt) < r.from ? new Intl.DateTimeFormat('en-US', { timeZone: tz, weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }).format(l.t0) : time(l.t0 || l.createdAt), came_in_by_call: !!l.arrivedAt, after_hours: l.afterHours,
   called_in_biz_min: l.stlBiz, booked_before_call: l.bookedFirst, not_called_yet: l.stlBiz == null && !l.bookedFirst,
   dials: l.dialCount || 0, reached: l.contacted, how_reached: l.contactMethod || null, stage: l.stageName,

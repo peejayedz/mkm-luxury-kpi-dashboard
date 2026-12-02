@@ -276,7 +276,9 @@ const avg = arr => (arr.length ? arr.reduce((s, x) => s + x, 0) / arr.length : n
 const weekdays = f => { let n = 0; for (let t = f.from; t < f.to; t += 864e5) { const d = new Date(t + 12 * 36e5).getUTCDay(); if (d && d !== 6) n++; } return Math.max(1, n); };
 
 export function computeAll(P, f, tz = P.timezone) {
-  const all = P.leads.filter(l => inRange(l.createdAt, f) && leadMatches(l, f));
+  // v3m: a lead counts on the day it came in (first inbound call within 7 days before the card, else the card's
+  // creation), so a card made a day late (e.g. Ann tags seller-lead the next morning) still lands on the right day.
+  const all = P.leads.filter(l => inRange(l.t0 ?? l.createdAt, f) && leadMatches(l, f));
   const excludedRows = all.filter(l => l.excluded);
   const cohort = all.filter(l => !l.excluded); // only new, real sellers count as leads
   const after = cohort.filter(l => l.afterHours);
@@ -387,14 +389,14 @@ export function computeAll(P, f, tz = P.timezone) {
 // One row per lead source (all 7 always shown, in Mario's order) + the whole company.
 export function sourceScorecard(P, f, tz) {
   const names = [...SOURCES];
-  if (P.leads.some(l => l.source === 'Unknown' && inRange(l.createdAt, f))) names.push('Unknown');
+  if (P.leads.some(l => l.source === 'Unknown' && inRange(l.t0 ?? l.createdAt, f))) names.push('Unknown');
   const rows = names.map(n => ({ key: n, label: n, ...computeAll(P, { ...f, source: n }, tz).tiles }));
   rows.push({ key: 'all', label: 'Whole company', total: true, ...computeAll(P, { ...f, source: 'all' }, tz).tiles });
   return rows;
 }
 export function repScorecard(P, f, tz) {
   const ids = new Set();
-  for (const l of P.leads) if (inRange(l.createdAt, f) && leadMatches(l, { ...f, rep: 'all' })) ids.add(l.assignedTo || 'unassigned');
+  for (const l of P.leads) if (inRange(l.t0 ?? l.createdAt, f) && leadMatches(l, { ...f, rep: 'all' })) ids.add(l.assignedTo || 'unassigned');
   for (const c of P.calls) if (inRange(c.at, f) && c.direction === 'outbound') ids.add(c.userId || 'unassigned');
   if (f.rep && f.rep !== 'all') { for (const id of [...ids]) if (id !== f.rep) ids.delete(id); }
   return [...ids].map(id => ({ key: id, label: id === 'unassigned' ? 'Unassigned' : (P.userById[id]?.name || 'Former user'), ...computeAll(P, { ...f, rep: id }, tz).tiles }))

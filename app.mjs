@@ -1,5 +1,5 @@
-import { CONFIG } from './config.mjs?v=v3l';
-import { OTHER_REP, SOURCES, prepare, attachMoney, spendInRange, computeAll, sourceScorecard, repScorecard, funnel, executiveSummary, sources, presetRange, customRange, previousRange, fmtDate, todayParts } from './kpi-core.mjs?v=v3l';
+import { CONFIG } from './config.mjs?v=v3m';
+import { OTHER_REP, SOURCES, prepare, attachMoney, spendInRange, computeAll, sourceScorecard, repScorecard, funnel, executiveSummary, sources, presetRange, customRange, previousRange, fmtDate, todayParts } from './kpi-core.mjs?v=v3m';
 
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -11,7 +11,7 @@ const store = {
 
 // ---------- KPI explanations (tile ⓘ and the "How this works" popup) ----------
 const INFO = {
-  newLeads: { t: 'New leads', what: 'New sellers who came in during the selected dates.', how: 'Opportunities created in the dates, counting each contact only the first time. Leads tagged spam / not-a-seller, and repeat callers, are left out and listed under “Not counted”.', src: 'GHL Opportunities + tags.', moves: 'A new seller from a form, ad, mailer call, MLS offer or a rep adding a lead.', needs: "Every real seller needs an opportunity in Seller Leads. PPC web forms do this automatically. For callers, the Voice AI (or Ann) adds the tag seller-lead, which creates the opportunity in Engaged and assigns Ann. Don't create a second opportunity for someone already in the pipeline." },
+  newLeads: { t: 'New leads', what: 'New sellers who came in during the selected dates.', how: 'Sellers who came in during the dates: the day they first phoned us (if the opportunity was made within 7 days of that call), otherwise the day the opportunity was created. Each contact counts only the first time. Leads tagged spam / not-a-seller, and repeat callers, are left out and listed under “Not counted”.', src: 'GHL Opportunities + tags.', moves: 'A new seller from a form, ad, mailer call, MLS offer or a rep adding a lead.', needs: "Every real seller needs an opportunity in Seller Leads. PPC web forms do this automatically. For callers, the Voice AI (or Ann) adds the tag seller-lead, which creates the opportunity in Engaged and assigns Ann. Don't create a second opportunity for someone already in the pipeline." },
   speedToLead: { t: 'Speed to lead', goal: 'Goal: 5 min or less (business hours)', what: 'How fast a new lead gets its first call, counting business hours only (Mon–Fri 9 AM–6 PM Eastern).', how: 'Business-hours minutes from when the lead came in (their first call to us, or the lead being created) to the first outbound call. Nights and weekends don’t count: a Sunday lead called at 9:04 Monday = 4 min. A lead that booked a call before anyone dialled is judged on show / no-show instead, so it’s left out. If the lead called us and talked to a person, it counts as 0. A call the Voice AI answered without transferring doesn’t stop the clock.', src: 'GHL call logs + calendar.', moves: 'Calling new leads fast during working hours. Texts don’t count — only a real dial.', needs: "Ann calls from GHL (app or dialer), so the call is logged. Cell-phone calls aren't seen. For phone-in sellers the clock starts at their first call, as long as the seller-lead tag is added within 7 days." },
   within5: { t: 'Called within 5 min', goal: 'Goal: 80%+', what: 'Share of dialled leads that got their first call within 5 business-hours minutes.', how: 'Leads with speed to lead ≤ 5 business-hours minutes ÷ leads dialled.', src: 'GHL call logs.', moves: 'Calling every lead within 5 minutes during working hours.', needs: "Same as speed to lead: dial new leads from GHL during Mon–Fri 9–6." },
   contactRate: { t: 'Contact ratio', goal: 'Goal: 80%+', what: 'Share of new leads we actually reached.', how: 'A lead counts as contacted at the first two-way contact: they replied, a call connected for 60 seconds or more, they booked an appointment, the card moved to Engaged or later, or an offer was made. Contacted ÷ new leads. Same rule as Premier Builders.', src: 'GHL Conversations + pipeline stage.', moves: 'Reaching the lead. Our own texts, voicemails and unanswered calls don’t count.', needs: "Log calls in GHL, keep the stage current (Engaged or later once you've talked), and book calls on Ann's GHL calendar." },
@@ -183,7 +183,7 @@ function render() {
   scoreTable('#srcTable', sourceScorecard(P, f, tz()), 'Lead source', SRC_COLS, true);
   scoreTable('#repTable', repScorecard(P, f, tz()), 'Sales rep', REP_COLS, false);
 
-  const newest = [...cur.tiles.newLeads.rows].sort((a, b) => b.createdAt - a.createdAt);
+  const newest = [...cur.tiles.newLeads.rows].sort((a, b) => (b.t0 ?? b.createdAt) - (a.t0 ?? a.createdAt));
   $('#leadTable').innerHTML = !newest.length ? `<tr><td class="empty">No new leads in these dates.</td></tr>`
     : PII ? listTable('lead', newest.slice(0, 10))
     : `<tr><td class="empty">${newest.length} new lead${newest.length > 1 ? 's' : ''} in these dates. <button class="btn small primary" type="button" id="leadUnlock">🔒 Unlock to see the list</button></td></tr>`;
@@ -228,11 +228,13 @@ function tileHtml(k, t, p) {
     } else delta = '<span>no change</span>';
   } else if (p) delta = '<span>—</span>';
   if ((t.money && (t.locked || t.value == null)) || (t.voice && !RAW.voiceAvailable)) delta = '';
-  const sub = t.kind === 'mls' && t.notScoped ? 'All sources or MLS only' : t.kind === 'mls' && !RAW.hasBotLog ? 'Bot Log not connected' : t.voice && !RAW.voiceAvailable ? 'Not connected yet' : t.money && !t.locked && t.kind === 'spend' && t.value == null && !t.repFiltered ? 'No spend entered yet' : t.money && t.locked ? 'Passphrase needed' : t.money && t.repFiltered && t.value == null ? 'Not split by rep' : t.den != null ? `${t.num} of ${t.den}` : '';
+  const sub = t.kind === 'mls' && t.notScoped ? 'All sources or MLS only' : t.kind === 'mls' && !RAW.hasBotLog ? 'Bot Log not connected' : t.voice && !RAW.voiceAvailable ? 'Not connected yet' : t.money && !t.locked && t.kind === 'spend' && t.value == null && !t.repFiltered ? 'No spend entered yet' : t.money && t.locked ? 'Passphrase needed' : t.money && t.repFiltered && t.value == null ? 'Not split by rep' : '';
+  // v3m (Mario): the count sits right next to the % ("50% (2 of 4)"), not in small print below it.
+  const ofTxt = t.den && !(t.money && t.locked) ? ` <span class="of">(${t.num} of ${t.den})</span>` : '';
   return `<div class="tile" role="button" tabindex="0" data-tile="${k}" aria-label="${esc(info.t)}: ${esc(fmtVal(t))}. Open list">
     <button class="i" type="button" data-info="${k}" aria-label="How ${esc(info.t)} works">i</button>
     <span class="lab">${esc(info.t)}</span>${info.goal ? `<span class="goal">${esc(info.goal)}</span>` : ''}
-    <span class="val">${fmtVal(t)}</span>
+    <span class="val">${fmtVal(t)}${ofTxt}</span>
     <span class="meta"><span>${[sub, delta].filter(Boolean).join(' · ')}</span><span class="view">View list →</span></span></div>`;
 }
 
@@ -250,7 +252,7 @@ function scoreTable(sel, rows, first, cols, isSource) {
 
 // ---------- list modal ----------
 const COLS = {
-  lead: [['Name', nameCell, plainName], ['Phone', phone], ['Email', email], ['Source', r => esc(r.source), r => r.source], ['Created', r => d(r.createdAt), r => r.createdAt], ['Rep', r => esc(r.ownerName), r => r.ownerName], ['Stage', r => esc(r.stageName), r => r.rank], ['Status', r => statusChip(r), r => r.status]],
+  lead: [['Name', nameCell, plainName], ['Phone', phone], ['Email', email], ['Source', r => esc(r.source), r => r.source], ['Came in', r => d(r.t0 ?? r.createdAt) + (r.arrivedAt && r.createdAt - r.arrivedAt > 36e5 ? ` <span class="muted small" title="Card made ${esc(d(r.createdAt))}">(card later)</span>` : ''), r => r.t0 ?? r.createdAt], ['Rep', r => esc(r.ownerName), r => r.ownerName], ['Stage', r => esc(r.stageName), r => r.rank], ['Status', r => statusChip(r), r => r.status]],
   stl: [['Name', nameCell, plainName], ['Phone', phone], ['Came in at', r => d(r.t0 || r.createdAt), r => r.t0 || r.createdAt], ['Came in', r => r.bookedFirst ? '<span class="chip">Booked a call first</span>' : r.afterHours ? '<span class="chip">After hours</span>' : 'Business hours', r => (r.bookedFirst ? 2 : r.afterHours ? 1 : 0)], ['First dial', r => r.firstDialAt ? d(r.firstDialAt) : r.bookedFirst ? '' : r.stlBiz === 0 ? '<span class="chip good">Talked when they called</span>' : '<span class="chip bad">Not called yet</span>', r => r.firstDialAt || 0], ['Speed to lead (business hrs)', r => r.stlBiz == null ? '—' : `<span class="chip ${r.stlBiz <= 5 ? 'good' : 'bad'}">${dur(r.stlBiz)}</span>`, r => r.stlBiz ?? 1e12], ['Real wait', r => r.stlRaw == null ? '—' : dur(r.stlRaw), r => r.stlRaw ?? 1e12], ['Dials', r => r.dialCount || 0, r => r.dialCount || 0], ['Rep', r => esc(r.ownerName), r => r.ownerName]],
   contact: [['Name', nameCell, plainName], ['Phone', phone], ['Email', email], ['Contacted at', r => r.contactedAt ? d(r.contactedAt) : '', r => r.contactedAt || 0], ['Method', r => esc(r.contactMethod || (r.rank >= 1 || r.won ? 'Stage moved' : '')), r => r.contactMethod || ''], ['Rep', r => esc(r.ownerName), r => r.ownerName], ['Response', r => respChip(r), r => respText(r)]],
   deal: [['Name', nameCell, plainName], ['Phone', phone], ['Source', r => esc(r.source), r => r.source], ['Stage', r => esc(r.stageName), r => r.rank], ['Offer', r => r.offerAmount != null ? money(r.offerAmount) : r.offered ? '<span class="chip good">Yes</span>' : '', r => r.offerAmount ?? (r.offered ? 0 : -1)], ['Profit', r => r.profit == null ? (r.won ? '<span class="chip bad">Not entered</span>' : '') : money(r.profit), r => r.profit ?? -1], ['Rep', r => esc(r.ownerName), r => r.ownerName], ['Date in stage', r => d(r.statusChangedAt || r.stageChangedAt), r => r.statusChangedAt || r.stageChangedAt]],
@@ -258,7 +260,7 @@ const COLS = {
   missed: [['Name', nameCell, plainName], ['Phone', phone], ['Missed at', r => d(r.at), r => r.at], ['Called back?', r => r.callbackAt ? '<span class="chip good">Yes</span>' : '<span class="chip bad">No</span>', r => r.callbackAt ? 1 : 0], ['Callback at', r => r.callbackAt ? d(r.callbackAt) : '', r => r.callbackAt || 0], ['Callback wait', r => dur(r.callbackMin), r => r.callbackMin ?? 1e12], ['Lead stage', r => esc(r.lead?.stageName || ''), r => r.lead?.rank ?? -9], ['Rep', r => esc(r.lead?.ownerName || ''), r => r.lead?.ownerName || '']],
   excluded: [['Name', nameCell, plainName], ['Phone', phone], ['Why not counted', r => `<span class="chip">${esc(r.excluded)}</span>`, r => r.excluded], ['Source', r => esc(r.source), r => r.source], ['Created', r => d(r.createdAt), r => r.createdAt], ['Rep', r => esc(r.ownerName), r => r.ownerName], ['Stage', r => esc(r.stageName), r => r.rank]],
   voice: [['Caller', nameCell, plainName], ['Phone', r => { const p = person(r.contactId); return p ? (p.phone ? esc(p.phone) : esc(r.fromNumber || '')) : '•••'; }], ['Called at', r => d(r.at), r => r.at], ['Agent', r => esc(r.agentName || ''), r => r.agentName || ''], ['Length', r => fmtVal({ value: r.duration || 0, unit: 'dur' }), r => r.duration || 0], ['Actions', r => [r.transferred ? '<span class="chip">Transferred</span>' : '', r.booked ? '<span class="chip good">Booked</span>' : ''].join(' ') || '', r => (r.transferred ? 1 : 0) + (r.booked ? 2 : 0)], ['New lead?', r => r.becameLead ? '<span class="chip good">Yes</span>' : '', r => r.becameLead ? 1 : 0], ['Lead source', r => esc(r.source || ''), r => r.source || ''], ['Summary', r => esc(PII?.voice?.[r.id] || ''), r => PII?.voice?.[r.id] || '']],
-  mls: [['Address', r => esc(r.address || '•••'), r => r.address], ['Offer', r => r.offer != null ? money(r.offer) : '', r => r.offer ?? -1], ['List price', r => r.list != null ? money(r.list) : '', r => r.list ?? -1], ['Offer ÷ list', r => r.offer != null && r.list ? Math.round(r.offer / r.list * 100) + '%' : '', r => r.offer != null && r.list ? r.offer / r.list : -1], ['Counter', r => r.counter != null ? money(r.counter) : '', r => r.counter ?? -1], ['Counter ÷ list', r => r.counter != null && r.list ? Math.round(r.counter / r.list * 100) + '%' : '', r => r.counter != null && r.list ? r.counter / r.list : -1], ['Sent', r => esc(r.sent) + (r.sentDateMissing ? ' <span class="muted small" title="No Date sent logged: shown on its Status date">(?)</span>' : ''), r => r.sent], ['Sent by', r => esc(r.sentBy), r => r.sentBy], ['Status', r => `<span class="chip ${/accepted|under contract/i.test(r.status) ? 'good' : /rejected|dead/i.test(r.status) ? 'bad' : ''}">${esc(r.status)}</span>`, r => r.status], ['Status date', r => esc(r.statusDate), r => r.statusDate]],
+  mls: [['Address', r => esc(r.address || '•••'), r => r.address], ['Offer', r => r.offer != null ? money(r.offer) : '', r => r.offer ?? -1], ['List price', r => r.list != null ? money(r.list) : '', r => r.list ?? -1], ['Offer ÷ list', r => r.offer != null && r.list ? Math.round(r.offer / r.list * 100) + '%' : '', r => r.offer != null && r.list ? r.offer / r.list : -1], ['Counter', r => r.counter != null ? money(r.counter) : '', r => r.counter ?? -1], ['Counter ÷ list', r => r.counter != null && r.list ? Math.round(r.counter / r.list * 100) + '%' : '', r => r.counter != null && r.list ? r.counter / r.list : -1], ['Sent', r => esc(r.sent) + (r.sentDateMissing ? ' <span class="muted small" title="No Date sent logged: shown on its Status date">(?)</span>' : ''), r => r.sent], ['Sent by', r => esc(r.sentBy), r => r.sentBy], ['Status', r => `<span class="chip ${/accepted|under contract/i.test(r.status) ? 'good' : /rejected|dead/i.test(r.status) ? 'bad' : ''}">${esc(r.status)}${/countered/i.test(r.status) ? (r.counter != null ? ' at ' + money(r.counter) : ' (amount not logged)') : ''}</span>`, r => r.status], ['Status date', r => esc(r.statusDate), r => r.statusDate]],
   appt: [['Name', nameCell, plainName], ['Phone', phone], ['Calendar', r => esc(r.calendarName), r => r.calendarName], ['Appointment', r => d(new Date(r.startTime).getTime()), r => new Date(r.startTime).getTime()], ['Booked on', r => d(new Date(r.createdAt).getTime()), r => new Date(r.createdAt).getTime()], ['Status', r => esc(r.status), r => r.status], ['Rep', r => esc(r.userName), r => r.userName]],
 };
 function statusChip(r) { const s = r.status; return `<span class="chip ${s === 'won' ? 'good' : s === 'lost' || s === 'abandoned' ? 'bad' : ''}">${esc(s)}</span>`; }
@@ -290,17 +292,25 @@ function openList(title, tile) {
   $('#modal').showModal();
 }
 function openSpend(title) {
-  const f = CUR.f, rows = [];
+  // v3m (Mario): one line per lead source with its total, invoices folded underneath; months shown as "Nov total".
+  const f = CUR.f, groups = {};
   for (const row of P.money?.spend || []) {
     if (f.source !== 'all' && row.source !== f.source) continue;
-    const [y, m] = row.month.split('-').map(Number);
     const one = computeSpendRow(row, f);
-    if (one > 0.005) rows.push({ ...row, inRange: one, label: new Date(Date.UTC(y, m - 1, 15)).toLocaleString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' }) });
+    if (!(one > 0.005)) continue;
+    const [y, m] = row.month.split('-').map(Number);
+    const mon = new Date(Date.UTC(y, m - 1, 15)).toLocaleString('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' });
+    const g = groups[row.source] ||= { source: row.source, inRange: 0, months: {}, items: [] };
+    g.inRange += one; g.months[mon] = (g.months[mon] || 0) + (row.amount || 0);
+    g.items.push({ ...row, mon, inRange: one });
   }
-  const total = rows.reduce((s, r) => s + r.inRange, 0);
+  const list = Object.values(groups).sort((a, b) => b.inRange - a.inRange);
+  const total = list.reduce((s, g) => s + g.inRange, 0);
+  const monthsTxt = g => Object.entries(g.months).map(([k, v]) => `${money(v)} for ${k}`).join(' + ');
+  const itemTxt = r => `${esc(r.mon)}: ${money(r.amount)}${r.vendor ? ' · ' + esc(r.vendor) : ''}${r.invoice ? ' · invoice ' + esc(r.invoice) : ''}`;
   $('#mTitle').textContent = title; $('#mSub').textContent = `${$('#rangeLabel').textContent} · ${money(total)} in these dates`;
-  $('#mBody').innerHTML = `<div class="tablewrap"><table class="grid"><thead><tr><th>Month</th><th>Lead source</th><th class="num">Amount</th><th class="num">Counted in these dates</th></tr></thead><tbody>${rows.length ? rows.map(r => `<tr><td>${esc(r.label)}</td><td>${esc(r.source)}${r.invoice ? ` <span class="muted small">· invoice ${esc(r.invoice)}${r.vendor ? ', ' + esc(r.vendor) : ''}</span>` : ''}</td><td class="num">${money(r.amount)}</td><td class="num">${money(r.inRange)}</td></tr>`).join('') : '<tr><td class="empty" colspan="4">No spend entered for these dates.</td></tr>'}</tbody></table></div>
-    <p class="muted small">Monthly spend is spread evenly over the month’s days. ${CONFIG.spendSheetUrl ? `<a href="${esc(CONFIG.spendSheetUrl)}" target="_blank" rel="noopener">Open the ad spend sheet →</a>` : ''}</p>`;
+  $('#mBody').innerHTML = `<div class="tablewrap"><table class="grid"><thead><tr><th>Lead source</th><th class="num">Counted in these dates</th><th>Month total (what was paid)</th></tr></thead><tbody>${list.length ? list.map(g => `<tr><td><b>${esc(g.source)}</b></td><td class="num"><b>${money(g.inRange)}</b></td><td>${monthsTxt(g)}${g.items.length > 1 ? `<details class="small"><summary>${g.items.length} invoices / rows</summary>${g.items.map(r => `<div class="muted">${itemTxt(r)}</div>`).join('')}</details>` : `<div class="muted small">${itemTxt(g.items[0])}</div>`}</td></tr>`).join('') + `<tr class="total"><td>Total</td><td class="num">${money(total)}</td><td></td></tr>` : '<tr><td class="empty" colspan="3">No spend entered for these dates.</td></tr>'}</tbody></table></div>
+    <p class="muted small">Spend is entered per month. These dates get their share of each month (a month's total spread evenly over its days), so a week shows about a quarter of the month. ${CONFIG.spendSheetUrl ? `<a href="${esc(CONFIG.spendSheetUrl)}" target="_blank" rel="noopener">Open the ad spend sheet →</a>` : ''}</p>`;
   $('#modal').showModal();
 }
 function computeSpendRow(row, f) { return spendInRange({ money: { spend: [row] } }, { ...f, source: 'all' }, tz()); }

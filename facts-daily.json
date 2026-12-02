@@ -6,9 +6,9 @@
     "from_ms": 1796101200000,
     "to_ms": 1796187600000
   },
-  "computed_at_ms": 1796200927949,
-  "generated_at_ms": 1796200927893,
-  "data_as_of": "Dec 2, 2026, 3:42 AM",
+  "computed_at_ms": 1796209214590,
+  "generated_at_ms": 1796209214532,
+  "data_as_of": "Dec 2, 2026, 6:00 AM",
   "data_age_hours": 0,
   "names_and_spend_unlocked": false,
   "leads": {
@@ -142,7 +142,6 @@
     ]
   },
   "warnings": [
-    "ad spend sheet: skipped row \"2026-12, PPC, -\"",
     "voice contact 2xK1kInAsfZyI8XNn7io: GHL 400 on /contacts/2xK1kInAsfZyI8XNn7io: {\"message\":\"Contact not found for id:2xK1kInAsfZyI8XNn7io\",\"error\":\"Bad Request\",\"statusCode\":400}"
   ]
 }

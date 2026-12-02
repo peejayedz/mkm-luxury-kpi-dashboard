@@ -1,5 +1,5 @@
-import { CONFIG } from './config.mjs?v=v3n';
-import { OTHER_REP, SOURCES, prepare, attachMoney, spendInRange, computeAll, sourceScorecard, repScorecard, funnel, executiveSummary, sources, presetRange, customRange, previousRange, fmtDate, todayParts, SUMMARY_GOALS } from './kpi-core.mjs?v=v3n';
+import { CONFIG } from './config.mjs?v=v3m';
+import { OTHER_REP, SOURCES, prepare, attachMoney, spendInRange, computeAll, sourceScorecard, repScorecard, funnel, executiveSummary, sources, presetRange, customRange, previousRange, fmtDate, todayParts } from './kpi-core.mjs?v=v3m';
 
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -216,18 +216,6 @@ function renderSummary(tiles, fun) {
   $('#execSum').onclick = e => { if (e.target.closest('a.ex-link')) e.preventDefault(); const b = e.target.closest('[data-exfunnel]'); if (b) { const [lab, t] = fun[+b.dataset.exfunnel]; openList(lab, t); } };
 }
 
-const RATIO_TXT = {
-  within5: '{n} of {d} lead{s} we dialled got the first call within 5 min.',
-  contactRate: 'We reached {n} of {d} new lead{s} (talked to them, or they replied).',
-  afterContactRate: 'We reached {n} of the {d} lead{s} that came in after hours.',
-  contactToOffer: '{n} of the {d} lead{s} we reached got an offer.',
-  offerToContract: '{n} of {d} offer{s} went under contract.',
-  contractToPurchase: '{n} of {d} contract{s} closed.',
-  connectRate: '{n} of {d} dial{s} connected.',
-  missedRate: '{n} of {d} call{s} from leads went unanswered.',
-  showRate: '{n} of {d} booked appointment{s} showed up.',
-};
-const RATIO_NONE = { within5: 'No leads were dialled in these dates.', contactRate: 'No new leads in these dates.', afterContactRate: 'No after-hours leads in these dates.', contactToOffer: 'No leads reached in these dates.', offerToContract: 'No offers in these dates.', contractToPurchase: 'No contracts in these dates.', missedRate: 'No calls from leads in these dates.', showRate: 'No appointments booked in these dates.' };
 function tileHtml(k, t, p) {
   const info = INFO[k];
   let delta = '';
@@ -241,26 +229,12 @@ function tileHtml(k, t, p) {
   } else if (p) delta = '<span>—</span>';
   if ((t.money && (t.locked || t.value == null)) || (t.voice && !RAW.voiceAvailable)) delta = '';
   const sub = t.kind === 'mls' && t.notScoped ? 'All sources or MLS only' : t.kind === 'mls' && !RAW.hasBotLog ? 'Bot Log not connected' : t.voice && !RAW.voiceAvailable ? 'Not connected yet' : t.money && !t.locked && t.kind === 'spend' && t.value == null && !t.repFiltered ? 'No spend entered yet' : t.money && t.locked ? 'Passphrase needed' : t.money && t.repFiltered && t.value == null ? 'Not split by rep' : '';
-  // v3n (Mario/PJ): % tiles lead with the count — "3 of 10" big, "30%" in a pill — then one plain sentence and an
-  // on/off-goal badge (same look as the Premier Builders dashboard).
-  const ratio = t.unit === '%' && t.den != null && !(t.money && t.locked);
-  if (ratio) {
-    const g = SUMMARY_GOALS.find(x => x.k === k);
-    const has = t.den > 0 && t.value != null;
-    const ok = g && has ? (g.lower ? t.value <= g.goal : t.value >= g.goal) : null;
-    const badge = g && has ? `<span class="gbadge ${ok ? 'good' : 'bad'}">${ok ? '✓ On goal' : '! Off goal'} (${g.lower ? '≤ ' : ''}${g.goal}%)</span>` : '';
-    const say = (RATIO_TXT[k] || '{n} of {d}.').replace('{n}', t.num).replace('{d}', t.den).replace('{s}', t.den === 1 ? '' : 's');
-    return `<div class="tile ratio" role="button" tabindex="0" data-tile="${k}" aria-label="${esc(info.t)}: ${t.num} of ${t.den}, ${esc(fmtVal(t))}. Open list">
-    <button class="i" type="button" data-info="${k}" aria-label="How ${esc(info.t)} works">i</button>
-    <span class="lab">${esc(info.t)}</span>
-    <span class="val">${has ? `${t.num}<span class="of2"> of ${t.den}</span> <span class="pct">${fmtVal(t)}</span>` : '—'}</span>
-    <span class="say">${has ? esc(say) : esc(RATIO_NONE[k] || 'Nothing to measure in these dates.')}</span>
-    <span class="meta"><span class="mrow">${[badge, delta && delta !== '<span>—</span>' ? `<span class="nowrap">${delta}${p && /class="delta/.test(delta) ? ' vs prior' : ''}</span>` : ''].filter(Boolean).join(' ')}</span><span class="view">View list →</span></span></div>`;
-  }
+  // v3m (Mario): the count sits right next to the % ("50% (2 of 4)"), not in small print below it.
+  const ofTxt = t.den && !(t.money && t.locked) ? ` <span class="of">(${t.num} of ${t.den})</span>` : '';
   return `<div class="tile" role="button" tabindex="0" data-tile="${k}" aria-label="${esc(info.t)}: ${esc(fmtVal(t))}. Open list">
     <button class="i" type="button" data-info="${k}" aria-label="How ${esc(info.t)} works">i</button>
     <span class="lab">${esc(info.t)}</span>${info.goal ? `<span class="goal">${esc(info.goal)}</span>` : ''}
-    <span class="val">${fmtVal(t)}</span>
+    <span class="val">${fmtVal(t)}${ofTxt}</span>
     <span class="meta"><span>${[sub, delta].filter(Boolean).join(' · ')}</span><span class="view">View list →</span></span></div>`;
 }
 

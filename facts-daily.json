@@ -6,33 +6,31 @@
     "from_ms": 1796101200000,
     "to_ms": 1796187600000
   },
-  "computed_at_ms": 1796200247891,
-  "generated_at_ms": 1796200247823,
-  "data_as_of": "Dec 2, 2026, 3:30 AM",
+  "computed_at_ms": 1796200927949,
+  "generated_at_ms": 1796200927893,
+  "data_as_of": "Dec 2, 2026, 3:42 AM",
   "data_age_hours": 0,
   "names_and_spend_unlocked": false,
   "leads": {
-    "new": 1,
+    "new": 0,
     "prev_period": 1,
-    "by_source": {
-      "Mailers": 1
-    },
-    "not_counted": 0
+    "by_source": {},
+    "not_counted": 1
   },
   "speed": {
     "avg_business_min": {
-      "value": 46
-    },
-    "prev_avg_business_min": {
       "value": null
     },
+    "prev_avg_business_min": {
+      "value": 46
+    },
     "within_5_min_pct": {
-      "value": 0,
+      "value": null,
       "num": 0,
-      "den": 1
+      "den": 0
     },
     "not_called_yet": 0,
-    "waited_30_plus": 1,
+    "waited_30_plus": 0,
     "after_hours_leads": 0,
     "after_hours_avg_min_from_9am": {
       "value": null
@@ -40,11 +38,11 @@
   },
   "contact": {
     "contact_ratio_pct": {
-      "value": 100,
-      "num": 1,
-      "den": 1
+      "value": null,
+      "num": 0,
+      "den": 0
     },
-    "reached": 1
+    "reached": 0
   },
   "calls": {
     "dials": 5,
@@ -71,9 +69,9 @@
     "closed": 0,
     "dead": 0,
     "contact_to_offer_pct": {
-      "value": 0,
+      "value": null,
       "num": 0,
-      "den": 1
+      "den": 0
     },
     "offer_to_contract_pct": {
       "value": null,
@@ -121,44 +119,30 @@
     "under_30s": 0
   },
   "money": "locked (no passphrase)",
-  "lead_list": [
+  "lead_list": [],
+  "not_counted_list": [
     {
       "name": null,
       "source": "Mailers",
-      "came_in": "Mon, Nov 30, 10:02 AM",
-      "came_in_by_call": true,
-      "after_hours": false,
-      "called_in_biz_min": 46,
-      "booked_before_call": false,
-      "not_called_yet": false,
-      "dials": 9,
-      "reached": true,
-      "how_reached": "Answered call",
-      "stage": "Not Engaged",
-      "offer_made": false,
-      "under_contract": false,
-      "closed": false,
-      "owner": "Annemarie Lee"
+      "reason": "Repeat caller",
+      "came_in": "4:00 PM"
     }
   ],
-  "not_counted_list": [],
   "missed_calls": [],
   "dashboard_summary": {
     "going_well": [
-      "Contact ratio is 100% (1 of 1), well ahead of the 80% goal.",
-      "Missed call rate is 0% (0 of 5), well ahead of the ≤ 10% goal."
+      "Missed call rate is 0% (0 of 5), well ahead of the ≤ 10% goal.",
+      "1 junk or repeat call was kept out of the numbers."
     ],
     "needs_attention": [
-      "Speed to lead is 46 min vs the ≤ 5 min goal.",
-      "Called within 5 min is 0% (0 of 1) vs the 80% goal.",
-      "Contact → offer is 0% (0 of 1) vs the 40% goal."
+      "No new leads came in during these dates."
     ],
     "focus": [
-      "Call every new lead within 5 minutes during business hours; turn on an instant new-lead alert for Ann.",
-      "Make an offer to every qualified seller you talk to, and tag it offer-made."
+      "Check lead flow: every new seller who calls in should get an opportunity in the Seller Leads pipeline."
     ]
   },
   "warnings": [
-    "ad spend sheet: skipped row \"2026-12, PPC, -\""
+    "ad spend sheet: skipped row \"2026-12, PPC, -\"",
+    "voice contact 2xK1kInAsfZyI8XNn7io: GHL 400 on /contacts/2xK1kInAsfZyI8XNn7io: {\"message\":\"Contact not found for id:2xK1kInAsfZyI8XNn7io\",\"error\":\"Bad Request\",\"statusCode\":400}"
   ]
 }

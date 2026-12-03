@@ -1,14 +1,14 @@
 {
   "period": {
     "mode": "weekly",
-    "label": "Nov 25, 2026 – Dec 1, 2026",
+    "label": "Nov 26, 2026 – Dec 2, 2026",
     "timezone": "US/Eastern",
-    "from_ms": 1795582800000,
-    "to_ms": 1796187600000
+    "from_ms": 1795669200000,
+    "to_ms": 1796274000000
   },
-  "computed_at_ms": 1796232005065,
-  "generated_at_ms": 1796232004941,
-  "data_as_of": "Dec 2, 2026, 12:20 PM",
+  "computed_at_ms": 1796303273620,
+  "generated_at_ms": 1796303273494,
+  "data_as_of": "Dec 3, 2026, 8:07 AM",
   "data_age_hours": 0,
   "names_and_spend_unlocked": false,
   "leads": {
@@ -18,7 +18,7 @@
       "PPC": 1,
       "Mailers": 3
     },
-    "not_counted": 1
+    "not_counted": 0
   },
   "speed": {
     "avg_business_min": {
@@ -48,15 +48,15 @@
     "reached": 4
   },
   "calls": {
-    "dials": 9,
-    "connects_60s_plus": 4,
+    "dials": 10,
+    "connects_60s_plus": 5,
     "inbound_missed": 0,
     "missed_rate_pct": {
       "value": 0,
       "num": 0,
-      "den": 8
+      "den": 9
     },
-    "returning_callers": 1
+    "returning_callers": 2
   },
   "appointments": {
     "booked": 0,
@@ -83,13 +83,13 @@
     }
   },
   "mls_offers_lois": {
-    "sent": 18,
-    "prev_period": 10,
+    "sent": 17,
+    "prev_period": 11,
     "sent_this_period_now": {
-      "countered": 3,
+      "countered": 4,
       "accepted": 0,
       "rejected": 4,
-      "waiting": 11
+      "waiting": 9
     },
     "replies_this_period": {
       "countered": 5,
@@ -97,12 +97,12 @@
       "rejected": 6
     },
     "replies_prev_period": {
-      "countered": 0,
+      "countered": 1,
       "accepted": 0,
       "rejected": 0
     },
-    "waiting_now_all": 17,
-    "countered_open_now": 5,
+    "waiting_now_all": 16,
+    "countered_open_now": 6,
     "total_offered": "locked (no passphrase)",
     "list": "locked (no passphrase)",
     "replies_list": "locked (no passphrase)",
@@ -186,7 +186,7 @@
       "called_in_biz_min": 0,
       "booked_before_call": false,
       "not_called_yet": false,
-      "dials": 0,
+      "dials": 1,
       "reached": true,
       "how_reached": "Inbound call",
       "stage": "Engaged",
@@ -196,22 +196,14 @@
       "owner": "Annemarie Lee"
     }
   ],
-  "not_counted_list": [
-    {
-      "name": null,
-      "source": "Mailers",
-      "reason": "Repeat caller",
-      "came_in": "Tue 4:00 PM"
-    }
-  ],
+  "not_counted_list": [],
   "missed_calls": [],
   "dashboard_summary": {
     "going_well": [
       "Contact ratio is 100% (4 of 4), well ahead of the 80% goal.",
-      "Missed call rate is 0% (0 of 8), well ahead of the ≤ 10% goal.",
+      "Missed call rate is 0% (0 of 9), well ahead of the ≤ 10% goal.",
       "Contact → offer is 50% (2 of 4), well ahead of the 40% goal.",
-      "18 MLS offers (LOIs) were sent.",
-      "1 junk or repeat call was kept out of the numbers."
+      "17 MLS offers (LOIs) were sent."
     ],
     "needs_attention": [
       "2 new leads haven’t been called yet.",

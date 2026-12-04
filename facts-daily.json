@@ -6,9 +6,9 @@
     "from_ms": 1796274000000,
     "to_ms": 1796360400000
   },
-  "computed_at_ms": 1796372405599,
-  "generated_at_ms": 1796372405532,
-  "data_as_of": "Dec 4, 2026, 3:20 AM",
+  "computed_at_ms": 1796404198897,
+  "generated_at_ms": 1796404198833,
+  "data_as_of": "Dec 4, 2026, 12:09 PM",
   "data_age_hours": 0,
   "names_and_spend_unlocked": false,
   "leads": {
@@ -82,25 +82,25 @@
     }
   },
   "mls_offers_lois": {
-    "sent": 0,
+    "sent": 4,
     "prev_period": 0,
     "sent_this_period_now": {
       "countered": 0,
       "accepted": 0,
-      "rejected": 0,
-      "waiting": 0
+      "rejected": 2,
+      "waiting": 2
     },
     "replies_this_period": {
       "countered": 0,
       "accepted": 0,
-      "rejected": 0
+      "rejected": 3
     },
     "replies_prev_period": {
       "countered": 1,
       "accepted": 0,
       "rejected": 0
     },
-    "waiting_now_all": 16,
+    "waiting_now_all": 17,
     "countered_open_now": 6,
     "total_offered": "locked (no passphrase)",
     "list": "locked (no passphrase)",
@@ -180,7 +180,9 @@
   "not_counted_list": [],
   "missed_calls": [],
   "dashboard_summary": {
-    "going_well": [],
+    "going_well": [
+      "4 MLS offers (LOIs) were sent."
+    ],
     "needs_attention": [
       "3 new leads haven’t been called yet.",
       "Contact ratio is 0% (0 of 3) vs the 80% goal."

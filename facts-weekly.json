@@ -6,9 +6,9 @@
     "from_ms": 1795755600000,
     "to_ms": 1796360400000
   },
-  "computed_at_ms": 1796372405658,
-  "generated_at_ms": 1796372405532,
-  "data_as_of": "Dec 4, 2026, 3:20 AM",
+  "computed_at_ms": 1796404198938,
+  "generated_at_ms": 1796404198833,
+  "data_as_of": "Dec 4, 2026, 12:09 PM",
   "data_age_hours": 0,
   "names_and_spend_unlocked": false,
   "leads": {
@@ -84,25 +84,25 @@
     }
   },
   "mls_offers_lois": {
-    "sent": 16,
+    "sent": 20,
     "prev_period": 12,
     "sent_this_period_now": {
       "countered": 4,
       "accepted": 0,
-      "rejected": 4,
-      "waiting": 8
+      "rejected": 7,
+      "waiting": 9
     },
     "replies_this_period": {
       "countered": 5,
       "accepted": 0,
-      "rejected": 6
+      "rejected": 9
     },
     "replies_prev_period": {
       "countered": 1,
       "accepted": 0,
       "rejected": 0
     },
-    "waiting_now_all": 16,
+    "waiting_now_all": 17,
     "countered_open_now": 6,
     "total_offered": "locked (no passphrase)",
     "list": "locked (no passphrase)",
@@ -221,7 +221,7 @@
     "going_well": [
       "Missed call rate is 0% (0 of 9), well ahead of the ≤ 10% goal.",
       "Contact → offer is 50% (1 of 2), well ahead of the 40% goal.",
-      "16 MLS offers (LOIs) were sent."
+      "20 MLS offers (LOIs) were sent."
     ],
     "needs_attention": [
       "3 new leads haven’t been called yet.",

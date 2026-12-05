@@ -1,38 +1,36 @@
 {
   "period": {
     "mode": "daily",
-    "label": "Dec 3, 2026",
+    "label": "Dec 4, 2026",
     "timezone": "US/Eastern",
-    "from_ms": 1796274000000,
-    "to_ms": 1796360400000
+    "from_ms": 1796360400000,
+    "to_ms": 1796446800000
   },
-  "computed_at_ms": 1796428737166,
-  "generated_at_ms": 1796428737095,
-  "data_as_of": "Dec 4, 2026, 6:58 PM",
+  "computed_at_ms": 1796455565324,
+  "generated_at_ms": 1796455565256,
+  "data_as_of": "Dec 5, 2026, 2:26 AM",
   "data_age_hours": 0,
   "names_and_spend_unlocked": false,
   "leads": {
-    "new": 3,
-    "prev_period": 0,
-    "by_source": {
-      "M Software": 3
-    },
+    "new": 0,
+    "prev_period": 3,
+    "by_source": {},
     "not_counted": 0
   },
   "speed": {
     "avg_business_min": {
-      "value": 547
-    },
-    "prev_avg_business_min": {
       "value": null
     },
-    "within_5_min_pct": {
-      "value": 0,
-      "num": 0,
-      "den": 1
+    "prev_avg_business_min": {
+      "value": 547
     },
-    "not_called_yet": 2,
-    "waited_30_plus": 1,
+    "within_5_min_pct": {
+      "value": null,
+      "num": 0,
+      "den": 0
+    },
+    "not_called_yet": 0,
+    "waited_30_plus": 0,
     "after_hours_leads": 0,
     "after_hours_avg_min_from_9am": {
       "value": null
@@ -40,9 +38,9 @@
   },
   "contact": {
     "contact_ratio_pct": {
-      "value": 0,
+      "value": null,
       "num": 0,
-      "den": 3
+      "den": 0
     },
     "reached": 0
   },
@@ -82,23 +80,23 @@
     }
   },
   "mls_offers_lois": {
-    "sent": 4,
-    "prev_period": 0,
+    "sent": 0,
+    "prev_period": 4,
     "sent_this_period_now": {
       "countered": 0,
       "accepted": 0,
-      "rejected": 2,
-      "waiting": 2
+      "rejected": 0,
+      "waiting": 0
     },
     "replies_this_period": {
       "countered": 0,
       "accepted": 0,
-      "rejected": 3
+      "rejected": 0
     },
     "replies_prev_period": {
-      "countered": 1,
+      "countered": 0,
       "accepted": 0,
-      "rejected": 0
+      "rejected": 3
     },
     "waiting_now_all": 17,
     "countered_open_now": 6,
@@ -121,78 +119,16 @@
     "under_30s": 0
   },
   "money": "locked (no passphrase)",
-  "lead_list": [
-    {
-      "name": null,
-      "source": "M Software",
-      "came_in": "10:42 AM",
-      "came_in_by_call": false,
-      "after_hours": false,
-      "called_in_biz_min": null,
-      "booked_before_call": false,
-      "not_called_yet": true,
-      "dials": 0,
-      "reached": false,
-      "how_reached": null,
-      "stage": "Not Engaged",
-      "offer_made": false,
-      "under_contract": false,
-      "closed": false,
-      "owner": "Annemarie Lee"
-    },
-    {
-      "name": null,
-      "source": "M Software",
-      "came_in": "12:41 PM",
-      "came_in_by_call": false,
-      "after_hours": false,
-      "called_in_biz_min": null,
-      "booked_before_call": false,
-      "not_called_yet": true,
-      "dials": 0,
-      "reached": false,
-      "how_reached": null,
-      "stage": "Not Engaged",
-      "offer_made": false,
-      "under_contract": false,
-      "closed": false,
-      "owner": "Annemarie Lee"
-    },
-    {
-      "name": null,
-      "source": "M Software",
-      "came_in": "1:10 PM",
-      "came_in_by_call": false,
-      "after_hours": false,
-      "called_in_biz_min": 547,
-      "booked_before_call": false,
-      "not_called_yet": false,
-      "dials": 1,
-      "reached": false,
-      "how_reached": null,
-      "stage": "Not Engaged",
-      "offer_made": false,
-      "under_contract": false,
-      "closed": false,
-      "owner": "Annemarie Lee"
-    }
-  ],
+  "lead_list": [],
   "not_counted_list": [],
   "missed_calls": [],
   "dashboard_summary": {
-    "going_well": [
-      "4 MLS offers (LOIs) were sent."
-    ],
+    "going_well": [],
     "needs_attention": [
-      "2 new leads haven’t been called yet.",
-      "Speed to lead is 9.1 hr vs the ≤ 5 min goal.",
-      "Called within 5 min is 0% (0 of 1) vs the 80% goal.",
-      "Contact ratio is 0% (0 of 3) vs the 80% goal."
+      "No new leads came in during these dates."
     ],
     "focus": [
-      "Call the 2 new leads that haven’t been called yet.",
-      "Call every new lead within 5 minutes during business hours; turn on an instant new-lead alert for Ann.",
-      "Keep following up until each lead is reached: call, text, and call again the same day."
+      "Check lead flow: every new seller who calls in should get an opportunity in the Seller Leads pipeline."
     ]
   },
   "warnings": [

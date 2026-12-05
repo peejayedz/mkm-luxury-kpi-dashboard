@@ -1,14 +1,14 @@
 {
   "period": {
     "mode": "weekly",
-    "label": "Nov 27, 2026 – Dec 3, 2026",
+    "label": "Nov 28, 2026 – Dec 4, 2026",
     "timezone": "US/Eastern",
-    "from_ms": 1795755600000,
-    "to_ms": 1796360400000
+    "from_ms": 1795842000000,
+    "to_ms": 1796446800000
   },
-  "computed_at_ms": 1796428737226,
-  "generated_at_ms": 1796428737095,
-  "data_as_of": "Dec 4, 2026, 6:58 PM",
+  "computed_at_ms": 1796455565384,
+  "generated_at_ms": 1796455565256,
+  "data_as_of": "Dec 5, 2026, 2:26 AM",
   "data_age_hours": 0,
   "names_and_spend_unlocked": false,
   "leads": {
@@ -84,23 +84,23 @@
     }
   },
   "mls_offers_lois": {
-    "sent": 20,
-    "prev_period": 12,
+    "sent": 18,
+    "prev_period": 14,
     "sent_this_period_now": {
-      "countered": 4,
+      "countered": 3,
       "accepted": 0,
-      "rejected": 7,
+      "rejected": 6,
       "waiting": 9
     },
     "replies_this_period": {
-      "countered": 5,
+      "countered": 3,
       "accepted": 0,
-      "rejected": 9
+      "rejected": 7
     },
     "replies_prev_period": {
-      "countered": 1,
+      "countered": 3,
       "accepted": 0,
-      "rejected": 0
+      "rejected": 2
     },
     "waiting_now_all": 17,
     "countered_open_now": 6,
@@ -221,7 +221,7 @@
     "going_well": [
       "Missed call rate is 0% (0 of 9), well ahead of the ≤ 10% goal.",
       "Contact → offer is 50% (1 of 2), well ahead of the 40% goal.",
-      "20 MLS offers (LOIs) were sent."
+      "18 MLS offers (LOIs) were sent."
     ],
     "needs_attention": [
       "2 new leads haven’t been called yet.",

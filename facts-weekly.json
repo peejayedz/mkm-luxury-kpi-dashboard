@@ -6,9 +6,9 @@
     "from_ms": 1795842000000,
     "to_ms": 1796446800000
   },
-  "computed_at_ms": 1796455565384,
-  "generated_at_ms": 1796455565256,
-  "data_as_of": "Dec 5, 2026, 2:26 AM",
+  "computed_at_ms": 1796488167096,
+  "generated_at_ms": 1796488166986,
+  "data_as_of": "Dec 5, 2026, 11:29 AM",
   "data_age_hours": 0,
   "names_and_spend_unlocked": false,
   "leads": {
@@ -89,20 +89,20 @@
     "sent_this_period_now": {
       "countered": 3,
       "accepted": 0,
-      "rejected": 6,
-      "waiting": 9
+      "rejected": 9,
+      "waiting": 6
     },
     "replies_this_period": {
       "countered": 3,
       "accepted": 0,
-      "rejected": 7
+      "rejected": 11
     },
     "replies_prev_period": {
       "countered": 3,
       "accepted": 0,
       "rejected": 2
     },
-    "waiting_now_all": 17,
+    "waiting_now_all": 13,
     "countered_open_now": 6,
     "total_offered": "locked (no passphrase)",
     "list": "locked (no passphrase)",
@@ -172,7 +172,7 @@
       "dials": 0,
       "reached": false,
       "how_reached": null,
-      "stage": "Not Engaged",
+      "stage": "Long Term Follow Up",
       "offer_made": false,
       "under_contract": false,
       "closed": false,

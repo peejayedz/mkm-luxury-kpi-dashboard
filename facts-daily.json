@@ -1,20 +1,22 @@
 {
   "period": {
     "mode": "daily",
-    "label": "Dec 4, 2026",
+    "label": "Dec 5, 2026",
     "timezone": "US/Eastern",
-    "from_ms": 1796360400000,
-    "to_ms": 1796446800000
+    "from_ms": 1796446800000,
+    "to_ms": 1796533200000
   },
-  "computed_at_ms": 1796528988331,
-  "generated_at_ms": 1796528988262,
-  "data_as_of": "Dec 5, 2026, 10:49 PM",
+  "computed_at_ms": 1796562788018,
+  "generated_at_ms": 1796562787961,
+  "data_as_of": "Dec 6, 2026, 8:13 AM",
   "data_age_hours": 0,
   "names_and_spend_unlocked": false,
   "leads": {
-    "new": 0,
-    "prev_period": 3,
-    "by_source": {},
+    "new": 1,
+    "prev_period": 0,
+    "by_source": {
+      "Facebook": 1
+    },
     "not_counted": 0
   },
   "speed": {
@@ -22,27 +24,27 @@
       "value": null
     },
     "prev_avg_business_min": {
-      "value": 547
+      "value": null
     },
     "within_5_min_pct": {
       "value": null,
       "num": 0,
       "den": 0
     },
-    "not_called_yet": 0,
+    "not_called_yet": 1,
     "waited_30_plus": 0,
-    "after_hours_leads": 0,
+    "after_hours_leads": 1,
     "after_hours_avg_min_from_9am": {
       "value": null
     }
   },
   "contact": {
     "contact_ratio_pct": {
-      "value": null,
-      "num": 0,
-      "den": 0
+      "value": 100,
+      "num": 1,
+      "den": 1
     },
-    "reached": 0
+    "reached": 1
   },
   "calls": {
     "dials": 0,
@@ -69,9 +71,9 @@
     "closed": 0,
     "dead": 0,
     "contact_to_offer_pct": {
-      "value": null,
+      "value": 0,
       "num": 0,
-      "den": 0
+      "den": 1
     },
     "offer_to_contract_pct": {
       "value": null,
@@ -81,7 +83,7 @@
   },
   "mls_offers_lois": {
     "sent": 0,
-    "prev_period": 4,
+    "prev_period": 0,
     "sent_this_period_now": {
       "countered": 0,
       "accepted": 0,
@@ -91,12 +93,12 @@
     "replies_this_period": {
       "countered": 0,
       "accepted": 0,
-      "rejected": 4
+      "rejected": 0
     },
     "replies_prev_period": {
       "countered": 0,
       "accepted": 0,
-      "rejected": 3
+      "rejected": 4
     },
     "waiting_now_all": 13,
     "countered_open_now": 6,
@@ -119,16 +121,39 @@
     "under_30s": 0
   },
   "money": "locked (no passphrase)",
-  "lead_list": [],
+  "lead_list": [
+    {
+      "name": null,
+      "source": "Facebook",
+      "came_in": "5:49 PM",
+      "came_in_by_call": false,
+      "after_hours": true,
+      "called_in_biz_min": null,
+      "booked_before_call": false,
+      "not_called_yet": true,
+      "dials": 0,
+      "reached": true,
+      "how_reached": "Other channel",
+      "stage": "Not Engaged",
+      "offer_made": false,
+      "under_contract": false,
+      "closed": false,
+      "owner": "Annemarie Lee"
+    }
+  ],
   "not_counted_list": [],
   "missed_calls": [],
   "dashboard_summary": {
-    "going_well": [],
+    "going_well": [
+      "Contact ratio is 100% (1 of 1), well ahead of the 80% goal."
+    ],
     "needs_attention": [
-      "No new leads came in during these dates."
+      "1 new lead hasn’t been called yet.",
+      "Contact → offer is 0% (0 of 1) vs the 40% goal."
     ],
     "focus": [
-      "Check lead flow: every new seller who calls in should get an opportunity in the Seller Leads pipeline."
+      "Call the new lead that hasn’t been called yet.",
+      "Make an offer to every qualified seller you talk to, and tag it offer-made."
     ]
   },
   "warnings": [

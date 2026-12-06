@@ -6,9 +6,9 @@
     "from_ms": 1795928400000,
     "to_ms": 1796533200000
   },
-  "computed_at_ms": 1796562788067,
-  "generated_at_ms": 1796562787961,
-  "data_as_of": "Dec 6, 2026, 8:13 AM",
+  "computed_at_ms": 1796583845703,
+  "generated_at_ms": 1796583845606,
+  "data_as_of": "Dec 6, 2026, 2:04 PM",
   "data_age_hours": 0,
   "names_and_spend_unlocked": false,
   "leads": {
@@ -24,21 +24,21 @@
   },
   "speed": {
     "avg_business_min": {
-      "value": 197.7
+      "value": 148.3
     },
     "prev_avg_business_min": {
       "value": null
     },
     "within_5_min_pct": {
-      "value": 33.3,
-      "num": 1,
-      "den": 3
+      "value": 50,
+      "num": 2,
+      "den": 4
     },
-    "not_called_yet": 3,
+    "not_called_yet": 2,
     "waited_30_plus": 2,
     "after_hours_leads": 1,
     "after_hours_avg_min_from_9am": {
-      "value": null
+      "value": 0
     }
   },
   "contact": {
@@ -221,10 +221,10 @@
       "came_in": "Sat 5:49 PM",
       "came_in_by_call": false,
       "after_hours": true,
-      "called_in_biz_min": null,
+      "called_in_biz_min": 0,
       "booked_before_call": false,
-      "not_called_yet": true,
-      "dials": 0,
+      "not_called_yet": false,
+      "dials": 2,
       "reached": true,
       "how_reached": "Other channel",
       "stage": "Not Engaged",
@@ -238,19 +238,20 @@
   "missed_calls": [],
   "dashboard_summary": {
     "going_well": [
+      "After-hours speed to lead is 0 min, well ahead of the ≤ 5 min goal.",
       "Missed call rate is 0% (0 of 9), well ahead of the ≤ 10% goal.",
       "6 MLS offers (LOIs) were sent."
     ],
     "needs_attention": [
-      "3 new leads haven’t been called yet.",
-      "Speed to lead is 3.3 hr vs the ≤ 5 min goal.",
-      "Called within 5 min is 33.3% (1 of 3) vs the 80% goal.",
+      "2 new leads haven’t been called yet.",
+      "Speed to lead is 2.5 hr vs the ≤ 5 min goal.",
+      "Called within 5 min is 50% (2 of 4) vs the 80% goal.",
       "Contact ratio is 50% (3 of 6) vs the 80% goal.",
       "Contact → offer is 33.3% (1 of 3) vs the 40% goal. This is the biggest drop-off in the funnel.",
       "…and 1 more card below goal (see below)."
     ],
     "focus": [
-      "Call the 3 new leads that haven’t been called yet.",
+      "Call the 2 new leads that haven’t been called yet.",
       "Call every new lead within 5 minutes during business hours; turn on an instant new-lead alert for Ann.",
       "Keep following up until each lead is reached: call, text, and call again the same day."
     ]

@@ -1,14 +1,14 @@
 {
   "period": {
     "mode": "weekly",
-    "label": "Nov 29, 2026 – Dec 5, 2026",
+    "label": "Nov 30, 2026 – Dec 6, 2026",
     "timezone": "US/Eastern",
-    "from_ms": 1795928400000,
-    "to_ms": 1796533200000
+    "from_ms": 1796014800000,
+    "to_ms": 1796619600000
   },
-  "computed_at_ms": 1796611324600,
-  "generated_at_ms": 1796611324513,
-  "data_as_of": "Dec 6, 2026, 9:42 PM",
+  "computed_at_ms": 1796636861845,
+  "generated_at_ms": 1796636861736,
+  "data_as_of": "Dec 7, 2026, 4:47 AM",
   "data_age_hours": 0,
   "names_and_spend_unlocked": false,
   "leads": {
@@ -30,9 +30,9 @@
       "value": null
     },
     "within_5_min_pct": {
-      "value": 50,
+      "value": 33.3,
       "num": 2,
-      "den": 4
+      "den": 6
     },
     "not_called_yet": 2,
     "waited_30_plus": 2,
@@ -50,15 +50,15 @@
     "reached": 3
   },
   "calls": {
-    "dials": 10,
-    "connects_60s_plus": 5,
+    "dials": 13,
+    "connects_60s_plus": 8,
     "inbound_missed": 0,
     "missed_rate_pct": {
       "value": 0,
       "num": 0,
-      "den": 9
+      "den": 10
     },
-    "returning_callers": 2
+    "returning_callers": 3
   },
   "appointments": {
     "booked": 0,
@@ -94,9 +94,9 @@
       "waiting": 3
     },
     "replies_this_period": {
-      "countered": 1,
+      "countered": 2,
       "accepted": 0,
-      "rejected": 8
+      "rejected": 7
     },
     "replies_prev_period": {
       "countered": 5,
@@ -104,7 +104,7 @@
       "rejected": 5
     },
     "waiting_now_all": 13,
-    "countered_open_now": 6,
+    "countered_open_now": 7,
     "total_offered": "locked (no passphrase)",
     "list": "locked (no passphrase)",
     "replies_list": "locked (no passphrase)",
@@ -117,11 +117,11 @@
     "under_contract": 0
   },
   "voice_ai": {
-    "calls": 1,
+    "calls": 2,
     "transferred": 0,
     "booked": 0,
     "became_lead": 0,
-    "under_30s": 1
+    "under_30s": 2
   },
   "money": "locked (no passphrase)",
   "lead_list": [
@@ -239,13 +239,13 @@
   "dashboard_summary": {
     "going_well": [
       "After-hours speed to lead is 0 min, well ahead of the ≤ 5 min goal.",
-      "Missed call rate is 0% (0 of 9), well ahead of the ≤ 10% goal.",
+      "Missed call rate is 0% (0 of 10), well ahead of the ≤ 10% goal.",
       "6 MLS offers (LOIs) were sent."
     ],
     "needs_attention": [
       "2 new leads haven’t been called yet.",
       "Speed to lead is 2.5 hr vs the ≤ 5 min goal.",
-      "Called within 5 min is 50% (2 of 4) vs the 80% goal.",
+      "Called within 5 min is 33.3% (2 of 6) vs the 80% goal.",
       "Contact ratio is 50% (3 of 6) vs the 80% goal.",
       "Contact → offer is 33.3% (1 of 3) vs the 40% goal. This is the biggest drop-off in the funnel.",
       "…and 1 more card below goal (see below)."

@@ -1,5 +1,5 @@
-import { CONFIG } from './config.mjs?v=v3m';
-import { OTHER_REP, SOURCES, prepare, attachMoney, spendInRange, computeAll, sourceScorecard, repScorecard, funnel, executiveSummary, sources, presetRange, customRange, previousRange, fmtDate, todayParts } from './kpi-core.mjs?v=v3m';
+import { CONFIG } from './config.mjs?v=v3p';
+import { OTHER_REP, SOURCES, prepare, attachMoney, spendInRange, computeAll, sourceScorecard, repScorecard, funnel, executiveSummary, sources, presetRange, customRange, previousRange, fmtDate, todayParts, SUMMARY_GOALS } from './kpi-core.mjs?v=v3p';
 
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -13,7 +13,7 @@ const store = {
 const INFO = {
   newLeads: { t: 'New leads', what: 'New sellers who came in during the selected dates.', how: 'Sellers who came in during the dates: the day they first phoned us (if the opportunity was made within 7 days of that call), otherwise the day the opportunity was created. Each contact counts only the first time. Leads tagged spam / not-a-seller, and repeat callers, are left out and listed under “Not counted”.', src: 'GHL Opportunities + tags.', moves: 'A new seller from a form, ad, mailer call, MLS offer or a rep adding a lead.', needs: "Every real seller needs an opportunity in Seller Leads. PPC web forms do this automatically. For callers, the Voice AI (or Ann) adds the tag seller-lead, which creates the opportunity in Engaged and assigns Ann. Don't create a second opportunity for someone already in the pipeline." },
   speedToLead: { t: 'Speed to lead', goal: 'Goal: 5 min or less (business hours)', what: 'How fast a new lead gets its first call, counting business hours only (Mon–Fri 9 AM–6 PM Eastern).', how: 'Business-hours minutes from when the lead came in (their first call to us, or the lead being created) to the first outbound call. Nights and weekends don’t count: a Sunday lead called at 9:04 Monday = 4 min. A lead that booked a call before anyone dialled is judged on show / no-show instead, so it’s left out. If the lead called us and talked to a person, it counts as 0. A call the Voice AI answered without transferring doesn’t stop the clock.', src: 'GHL call logs + calendar.', moves: 'Calling new leads fast during working hours. Texts don’t count — only a real dial.', needs: "Ann calls from GHL (app or dialer), so the call is logged. Cell-phone calls aren't seen. For phone-in sellers the clock starts at their first call, as long as the seller-lead tag is added within 7 days." },
-  within5: { t: 'Called within 5 min', goal: 'Goal: 80%+', what: 'Share of dialled leads that got their first call within 5 business-hours minutes.', how: 'Leads with speed to lead ≤ 5 business-hours minutes ÷ leads dialled.', src: 'GHL call logs.', moves: 'Calling every lead within 5 minutes during working hours.', needs: "Same as speed to lead: dial new leads from GHL during Mon–Fri 9–6." },
+  within5: { t: 'Called within 5 min', goal: 'Goal: 80%+', what: 'Share of ALL new leads that got their first call within 5 business-hours minutes. A lead nobody has called yet counts as not within 5 min.', how: 'Leads called within 5 business-hours minutes ÷ all new leads (leads that booked a call first, or are tagged skip-speed-to-lead, are left out).', src: 'GHL call logs.', moves: 'Calling every lead within 5 minutes during working hours.', needs: "Same as speed to lead: dial new leads from GHL during Mon–Fri 9–6." },
   contactRate: { t: 'Contact ratio', goal: 'Goal: 80%+', what: 'Share of new leads we actually reached.', how: 'A lead counts as contacted at the first two-way contact: they replied, a call connected for 60 seconds or more, they booked an appointment, the card moved to Engaged or later, or an offer was made. Contacted ÷ new leads. Same rule as Premier Builders.', src: 'GHL Conversations + pipeline stage.', moves: 'Reaching the lead. Our own texts, voicemails and unanswered calls don’t count.', needs: "Log calls in GHL, keep the stage current (Engaged or later once you've talked), and book calls on Ann's GHL calendar." },
   afterLeads: { t: 'After-hours leads', what: 'New leads that came in outside business hours (nights, weekends).', how: 'New leads created outside Mon–Fri 9 AM–6 PM Eastern.', src: 'GHL Opportunities.', moves: 'Ads, mailers and the Voice AI working while the team is off.', needs: "Nothing to add: the time the lead came in decides it." },
   afterSpeed: { t: 'After-hours speed to lead', what: 'How fast after-hours leads were called once Ann was back at work.', how: 'For leads that came in outside business hours: minutes from the start of Ann’s next working hour (Mon–Fri 9 AM–6 PM Eastern) to the first outbound call. E.g. Saturday 2 PM lead, called Monday 9:20 AM = 20 min. Called before the office opened = 0. The lead list also shows the real wait.', goal: 'Goal: under 5 min', src: 'GHL call logs.', moves: 'Calling after-hours leads first thing in the morning, or the Voice AI transferring / booking them.', needs: "Call after-hours leads first thing at 9 AM, from GHL." },
@@ -173,6 +173,7 @@ function render() {
   $('#scopeLabel').textContent = scope;
   if ((RAW.calendars || []).length) rows.splice(rows.findIndex(r => r[0] === 'Activity & health') + 1, 0, ['Appointments', ['booked', 'showRate']]);
   const voiceNote = !RAW.voiceAvailable ? ' <span class="muted small">· needs the Voice AI permission on the GHL token</span>' : st.rep !== 'all' ? ' <span class="muted small">· AI calls aren’t tied to a rep, so this shows all of them</span>' : st.source !== 'all' ? ' <span class="muted small">· calls from callers with a ' + esc(st.source) + ' lead</span>' : '';
+  TILES = cur.tiles;
   $('#rows').innerHTML = rows.map(([title, keys, isMoney]) => `<section class="row${isMoney === 'voice' ? ' voice' : ''}"><h3>${esc(title)}${isMoney === 'voice' ? voiceNote : ''}${isMoney === true && !PII ? ' <button class="info-link" type="button" data-unlock-money>🔒 Unlock to see ad spend</button>' : ''}${isMoney === true && PII && st.rep !== 'all' ? ' <span class="muted small">· spend isn’t split by rep</span>' : ''}</h3><div class="tiles${keys.length === 5 ? ' n5' : ''}">${keys.map(k => tileHtml(k, cur.tiles[k], prev?.tiles[k])).join('')}</div></section>`).join('');
 
   const fun = funnel(P, f, tz()), top = Math.max(1, fun[0][1].value);
@@ -216,6 +217,55 @@ function renderSummary(tiles, fun) {
   $('#execSum').onclick = e => { if (e.target.closest('a.ex-link')) e.preventDefault(); const b = e.target.closest('[data-exfunnel]'); if (b) { const [lab, t] = fun[+b.dataset.exfunnel]; openList(lab, t); } };
 }
 
+let TILES = {};
+// v3o (PJ, Premier style): every tile gets one short plain sentence under the number.
+const pl = (n, w, ws) => `${n} ${n === 1 ? w : (ws || w + 's')}`;
+const SAY = {
+  newLeads: (t, T) => t.value ? `${pl(t.value, 'new seller lead')} came in${T.notCalled?.value ? `; ${T.notCalled.value} not called yet` : ''}.` : 'No new leads came in during these dates.',
+  speedToLead: t => t.value != null ? `Average wait for the first call (business hours), based on the ${t.calledN} of ${t.eligibleN} new leads we've called so far${t.eligibleN > t.calledN ? `; ${t.eligibleN - t.calledN} not called yet` : ''}.` : (t.eligibleN ? `None of the ${pl(t.eligibleN, 'new lead')} has been called yet.` : 'No new leads were called in these dates.'),
+  afterLeads: t => t.value ? `${pl(t.value, 'lead')} came in at night or on the weekend.` : 'No leads came in outside business hours.',
+  afterSpeed: t => t.value != null ? 'How long after-hours leads waited once the team was back at work.' : 'No after-hours leads were called in these dates.',
+  excluded: t => t.value ? `${pl(t.value, 'lead')} kept out of the numbers (spam, not a seller, repeat or team test).` : 'Nothing was kept out of the numbers.',
+  offers: t => t.value ? `${pl(t.value, 'seller')} got an offer.` : 'No offers to sellers in these dates.',
+  contracts: t => t.value ? `${pl(t.value, 'deal')} went under contract.` : 'No deals went under contract.',
+  purchased: t => t.value ? `${pl(t.value, 'deal')} closed.` : 'No deals closed in these dates.',
+  lois: t => t.value != null ? `${pl(t.value, 'MLS offer')} (LOIs) sent.` : '',
+  loiCountered: t => t.value != null ? `${pl(t.value, 'seller')} came back with a counter.` : '',
+  loiAccepted: t => t.value != null ? `${pl(t.value, 'LOI')} accepted.` : '',
+  loiRejected: t => t.value != null ? `${pl(t.value, 'LOI')} turned down or taken off the list.` : '',
+  loiWaiting: t => t.value != null ? `${pl(t.value, 'LOI')} still waiting on an answer.` : '',
+  loiOffered: () => 'Total of all LOI offers sent in these dates.',
+  adSpend: () => 'Marketing spend counted in these dates.',
+  costPerLead: (t, T) => `Ad spend ÷ ${pl(T.newLeads?.value ?? 0, 'new lead')}.`,
+  costPerAcq: (t, T) => `Ad spend ÷ ${pl(T.purchased?.value ?? 0, 'closed deal')}.`,
+  totalProfit: () => 'Profit from deals closed in these dates.',
+  profitPerDeal: () => 'Average profit per closed deal.',
+  roas: () => 'Profit for every $1 of ad spend.',
+  dials: t => t.value ? `${pl(t.value, 'outbound call')} made.` : 'No outbound calls logged in GHL.',
+  dialsPerLead: t => t.value != null ? 'Average number of calls per new lead.' : 'No new leads in these dates.',
+  returning: t => t.value ? `${pl(t.value, 'past lead')} called us again.` : 'No past leads called back.',
+  dead: t => t.value ? `${pl(t.value, 'lead')} moved to Dead / Lost.` : 'No leads were marked dead or lost.',
+  aiCalls: t => t.value ? `${pl(t.value, 'call')} answered by the AI.` : 'The AI answered no calls.',
+  aiAvgDuration: t => t.value != null ? 'Average length of an AI call.' : 'No AI calls in these dates.',
+  aiTotalTime: () => 'Total time the AI spent on calls.',
+  aiCallers: t => `${pl(t.value || 0, 'different caller')} talked to the AI.`,
+  aiBecameLead: t => `${pl(t.value || 0, 'AI call')} turned into a lead.`,
+  aiBooked: t => `${pl(t.value || 0, 'AI call')} booked an appointment.`,
+  aiTransferred: t => `${pl(t.value || 0, 'AI call')} transferred to the team.`,
+  aiShort: t => `${pl(t.value || 0, 'AI call')} ended in under 30 seconds.`,
+};
+const RATIO_TXT = {
+  within5: '{n} of {d} new lead{s} got their first call within 5 min.',
+  contactRate: 'We reached {n} of {d} new lead{s} (talked to them, or they replied).',
+  afterContactRate: 'We reached {n} of the {d} lead{s} that came in after hours.',
+  contactToOffer: '{n} of the {d} lead{s} we reached got an offer.',
+  offerToContract: '{n} of {d} offer{s} went under contract.',
+  contractToPurchase: '{n} of {d} contract{s} closed.',
+  connectRate: '{n} of {d} dial{s} connected.',
+  missedRate: '{n} of {d} call{s} from leads went unanswered.',
+  showRate: '{n} of {d} booked appointment{s} showed up.',
+};
+const RATIO_NONE = { within5: 'No new leads in these dates.', contactRate: 'No new leads in these dates.', afterContactRate: 'No after-hours leads in these dates.', contactToOffer: 'No leads reached in these dates.', offerToContract: 'No offers in these dates.', contractToPurchase: 'No contracts in these dates.', missedRate: 'No calls from leads in these dates.', showRate: 'No appointments booked in these dates.' };
 function tileHtml(k, t, p) {
   const info = INFO[k];
   let delta = '';
@@ -229,13 +279,36 @@ function tileHtml(k, t, p) {
   } else if (p) delta = '<span>—</span>';
   if ((t.money && (t.locked || t.value == null)) || (t.voice && !RAW.voiceAvailable)) delta = '';
   const sub = t.kind === 'mls' && t.notScoped ? 'All sources or MLS only' : t.kind === 'mls' && !RAW.hasBotLog ? 'Bot Log not connected' : t.voice && !RAW.voiceAvailable ? 'Not connected yet' : t.money && !t.locked && t.kind === 'spend' && t.value == null && !t.repFiltered ? 'No spend entered yet' : t.money && t.locked ? 'Passphrase needed' : t.money && t.repFiltered && t.value == null ? 'Not split by rep' : '';
-  // v3m (Mario): the count sits right next to the % ("50% (2 of 4)"), not in small print below it.
-  const ofTxt = t.den && !(t.money && t.locked) ? ` <span class="of">(${t.num} of ${t.den})</span>` : '';
+  // v3n (Mario/PJ): % tiles lead with the count — "3 of 10" big, "30%" in a pill — then one plain sentence and an
+  // on/off-goal badge (same look as the Premier Builders dashboard).
+  const ratio = t.unit === '%' && t.den != null && !(t.money && t.locked);
+  if (ratio) {
+    const g = SUMMARY_GOALS.find(x => x.k === k);
+    const has = t.den > 0 && t.value != null;
+    const ok = g && has ? (g.lower ? t.value <= g.goal : t.value >= g.goal) : null;
+    const badge = g && has ? `<span class="gbadge ${ok ? 'good' : 'bad'}">${ok ? '✓ On goal' : '! Off goal'} (${g.lower ? '≤ ' : ''}${g.goal}%)</span>` : '';
+    const say = (RATIO_TXT[k] || '{n} of {d}.').replace('{n}', t.num).replace('{d}', t.den).replace('{s}', t.den === 1 ? '' : 's');
+    return `<div class="tile ratio" role="button" tabindex="0" data-tile="${k}" aria-label="${esc(info.t)}: ${t.num} of ${t.den}, ${esc(fmtVal(t))}. Open list">
+    <button class="i" type="button" data-info="${k}" aria-label="How ${esc(info.t)} works">i</button>
+    <span class="lab">${esc(info.t)}</span>
+    <span class="val">${has ? `${t.num}<span class="of2"> of ${t.den}</span> <span class="pct">${fmtVal(t)}</span>` : '—'}</span>
+    <span class="say">${has ? esc(say) : esc(RATIO_NONE[k] || 'Nothing to measure in these dates.')}</span>
+    <span class="meta"><span class="mrow">${[badge, delta && delta !== '<span>—</span>' ? `<span class="nowrap">${delta}${p && /class="delta/.test(delta) ? ' vs prior' : ''}</span>` : ''].filter(Boolean).join(' ')}</span><span class="view">View list →</span></span></div>`;
+  }
+  // v3o: same layout for count / time / money tiles — number, one sentence, goal badge (when there is a goal), change vs prior.
+  const g2 = SUMMARY_GOALS.find(x => x.k === k);
+  const has2 = t.value != null && !(t.money && t.locked);
+  const ok2 = g2 && has2 ? (g2.lower ? t.value <= g2.goal : t.value >= g2.goal) : null;
+  const badge2 = g2 && has2 ? `<span class="gbadge ${ok2 ? 'good' : 'bad'}">${ok2 ? '✓ On goal' : '! Off goal'} (${g2.lower ? '≤ ' : ''}${g2.goal}${g2.unit === 'min' ? ' min' : '%'})</span>` : '';
+  const sayFn = SAY[k];
+  const say2 = t.money && t.locked ? 'Unlock with the team passphrase to see this.' : sayFn ? sayFn(t, TILES) : '';
+  const delta2 = delta && delta !== '<span>—</span>' ? `<span class="nowrap">${delta}${p && /class="delta/.test(delta) ? ' vs prior' : ''}</span>` : '';
   return `<div class="tile" role="button" tabindex="0" data-tile="${k}" aria-label="${esc(info.t)}: ${esc(fmtVal(t))}. Open list">
     <button class="i" type="button" data-info="${k}" aria-label="How ${esc(info.t)} works">i</button>
-    <span class="lab">${esc(info.t)}</span>${info.goal ? `<span class="goal">${esc(info.goal)}</span>` : ''}
-    <span class="val">${fmtVal(t)}${ofTxt}</span>
-    <span class="meta"><span>${[sub, delta].filter(Boolean).join(' · ')}</span><span class="view">View list →</span></span></div>`;
+    <span class="lab">${esc(info.t)}</span>
+    <span class="val">${fmtVal(t)}</span>
+    ${say2 ? `<span class="say">${esc(say2)}</span>` : ''}
+    <span class="meta"><span class="mrow">${[badge2, delta2, sub ? `<span>${esc(sub)}</span>` : ''].filter(Boolean).join(' ')}</span><span class="view">View list →</span></span></div>`;
 }
 
 const SRC_COLS = [['newLeads', 'Leads'], ['adSpend', 'Spend'], ['costPerLead', 'Cost / lead'], ['contactRate', 'Contact %'], ['speedToLead', 'Speed to lead'], ['offers', 'Offers'], ['contactToOffer', 'Contact→offer'], ['offerToContract', 'Offer→contract'], ['contractToPurchase', 'Contract→purchase'], ['purchased', 'Deals'], ['costPerAcq', 'Cost / acq.'], ['totalProfit', 'Profit'], ['profitPerDeal', 'Profit / deal'], ['roas', 'ROAS']];
@@ -302,18 +375,23 @@ function openSpend(title) {
     const mon = new Date(Date.UTC(y, m - 1, 15)).toLocaleString('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' });
     const g = groups[row.source] ||= { source: row.source, inRange: 0, months: {}, items: [] };
     g.inRange += one; g.months[mon] = (g.months[mon] || 0) + (row.amount || 0);
-    g.items.push({ ...row, mon, inRange: one });
+    // v3p (Mario): same vendor in the same month = one line (14 × $20 Textmagic → 'Textmagic · 14 charges · $310').
+    const vk = mon + '|' + (row.vendor || row.source);
+    const it = g.items.find(x => x.vk === vk);
+    if (it) { it.amount += row.amount || 0; it.inRange += one; it.n++; } else g.items.push({ vk, mon, vendor: row.vendor || '', source: row.source, amount: row.amount || 0, inRange: one, n: 1, invoice: row.invoice });
   }
   const list = Object.values(groups).sort((a, b) => b.inRange - a.inRange);
   const total = list.reduce((s, g) => s + g.inRange, 0);
   const monthsTxt = g => Object.entries(g.months).map(([k, v]) => `${money(v)} for ${k}`).join(' + ');
-  const itemTxt = r => `${esc(r.mon)}: ${money(r.amount)}${r.vendor ? ' · ' + esc(r.vendor) : ''}${r.invoice ? ' · invoice ' + esc(r.invoice) : ''}`;
+  const itemTxt = r => `${esc(r.mon)}: ${esc(r.vendor || r.source)}${r.n > 1 ? ` · ${r.n} charges` : r.invoice ? ' · invoice ' + esc(r.invoice) : ''} · ${money(r.amount)}`;
   $('#mTitle').textContent = title; $('#mSub').textContent = `${$('#rangeLabel').textContent} · ${money(total)} in these dates`;
-  $('#mBody').innerHTML = `<div class="tablewrap"><table class="grid"><thead><tr><th>Lead source</th><th class="num">Counted in these dates</th><th>Month total (what was paid)</th></tr></thead><tbody>${list.length ? list.map(g => `<tr><td><b>${esc(g.source)}</b></td><td class="num"><b>${money(g.inRange)}</b></td><td>${monthsTxt(g)}${g.items.length > 1 ? `<details class="small"><summary>${g.items.length} invoices / rows</summary>${g.items.map(r => `<div class="muted">${itemTxt(r)}</div>`).join('')}</details>` : `<div class="muted small">${itemTxt(g.items[0])}</div>`}</td></tr>`).join('') + `<tr class="total"><td>Total</td><td class="num">${money(total)}</td><td></td></tr>` : '<tr><td class="empty" colspan="3">No spend entered for these dates.</td></tr>'}</tbody></table></div>
-    <p class="muted small">Spend is entered per month. These dates get their share of each month (a month's total spread evenly over its days), so a week shows about a quarter of the month. ${CONFIG.spendSheetUrl ? `<a href="${esc(CONFIG.spendSheetUrl)}" target="_blank" rel="noopener">Open the ad spend sheet →</a>` : ''}</p>`;
+  $('#mBody').innerHTML = `<div class="tablewrap"><table class="grid"><thead><tr><th>Lead source</th><th class="num">Counted in these dates</th><th>Month total (what was paid)</th></tr></thead><tbody>${list.length ? list.map(g => `<tr><td><b>${esc(g.source)}</b></td><td class="num"><b>${money(g.inRange)}</b></td><td>${monthsTxt(g)}${g.items.length > 3 ? `<details class="small"><summary>${g.items.length} line${g.items.length === 1 ? '' : 's'} (${g.items.reduce((a, r) => a + r.n, 0)} charges)</summary>${g.items.map(r => `<div class="muted">${itemTxt(r)}</div>`).join('')}</details>` : g.items.map(r => `<div class="muted small">${itemTxt(r)}</div>`).join('')}</td></tr>`).join('') + `<tr class="total"><td>Total</td><td class="num">${money(total)}</td><td></td></tr>` : '<tr><td class="empty" colspan="3">No spend entered for these dates.</td></tr>'}</tbody></table></div>
+    <p class="muted small">Spend is entered per month. A past month's total is spread evenly over its days; this month's spend so far is spread over the days so far. So a week in a past month shows about a quarter of that month. ${CONFIG.spendSheetUrl ? `<a href="${esc(CONFIG.spendSheetUrl)}" target="_blank" rel="noopener">Open the ad spend sheet →</a>` : ''}</p>`;
   $('#modal').showModal();
 }
-function computeSpendRow(row, f) { return spendInRange({ money: { spend: [row] } }, { ...f, source: 'all' }, tz()); }
+// v3p (Mario): pass generatedAt so the current month's month-to-date spend is spread over the days so far, same as the tile
+// (before, the list spread it over the whole month: Dec PPC $196 → '$25 counted' for Dec 1–4).
+function computeSpendRow(row, f) { return spendInRange({ money: { spend: [row] }, generatedAt: P.generatedAt }, { ...f, source: 'all' }, tz()); }
 function drawList() {
   const cols = COLS[M.kind];
   const repOf = r => r.ownerName || r.userName || r.lead?.ownerName || '';

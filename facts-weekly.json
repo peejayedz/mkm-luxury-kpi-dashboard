@@ -6,9 +6,9 @@
     "from_ms": 1796014800000,
     "to_ms": 1796619600000
   },
-  "computed_at_ms": 1796645277367,
-  "generated_at_ms": 1796645277259,
-  "data_as_of": "Dec 7, 2026, 7:07 AM",
+  "computed_at_ms": 1796689252201,
+  "generated_at_ms": 1796689252066,
+  "data_as_of": "Dec 7, 2026, 7:20 PM",
   "data_age_hours": 0,
   "names_and_spend_unlocked": false,
   "leads": {
@@ -24,7 +24,7 @@
   },
   "speed": {
     "avg_business_min": {
-      "value": 148.3
+      "value": 411.7
     },
     "prev_avg_business_min": {
       "value": null
@@ -34,8 +34,8 @@
       "num": 2,
       "den": 6
     },
-    "not_called_yet": 2,
-    "waited_30_plus": 2,
+    "not_called_yet": 0,
+    "waited_30_plus": 4,
     "after_hours_leads": 1,
     "after_hours_avg_min_from_9am": {
       "value": 0
@@ -43,11 +43,11 @@
   },
   "contact": {
     "contact_ratio_pct": {
-      "value": 50,
-      "num": 3,
+      "value": 66.7,
+      "num": 4,
       "den": 6
     },
-    "reached": 3
+    "reached": 4
   },
   "calls": {
     "dials": 13,
@@ -69,19 +69,19 @@
     }
   },
   "sales_from_these_leads": {
-    "offers": 1,
+    "offers": 2,
     "contracts": 0,
     "closed": 0,
     "dead": 0,
     "contact_to_offer_pct": {
-      "value": 33.3,
-      "num": 1,
-      "den": 3
+      "value": 50,
+      "num": 2,
+      "den": 4
     },
     "offer_to_contract_pct": {
       "value": 0,
       "num": 0,
-      "den": 1
+      "den": 2
     }
   },
   "mls_offers_lois": {
@@ -112,7 +112,7 @@
   },
   "pipeline_now": {
     "engaged": 6,
-    "warm": 2,
+    "warm": 3,
     "offer_out_perfect_presentation": 2,
     "under_contract": 0
   },
@@ -167,10 +167,10 @@
       "came_in": "Thu 10:42 AM",
       "came_in_by_call": false,
       "after_hours": false,
-      "called_in_biz_min": null,
+      "called_in_biz_min": 998,
       "booked_before_call": false,
-      "not_called_yet": true,
-      "dials": 0,
+      "not_called_yet": false,
+      "dials": 1,
       "reached": false,
       "how_reached": null,
       "stage": "Long Term Follow Up",
@@ -185,14 +185,14 @@
       "came_in": "Thu 12:41 PM",
       "came_in_by_call": false,
       "after_hours": false,
-      "called_in_biz_min": null,
+      "called_in_biz_min": 879,
       "booked_before_call": false,
-      "not_called_yet": true,
-      "dials": 0,
-      "reached": false,
+      "not_called_yet": false,
+      "dials": 1,
+      "reached": true,
       "how_reached": null,
-      "stage": "Not Engaged",
-      "offer_made": false,
+      "stage": "Warm Leads",
+      "offer_made": true,
       "under_contract": false,
       "closed": false,
       "owner": "Annemarie Lee"
@@ -209,7 +209,7 @@
       "dials": 1,
       "reached": false,
       "how_reached": null,
-      "stage": "Not Engaged",
+      "stage": "Long Term Follow Up",
       "offer_made": false,
       "under_contract": false,
       "closed": false,
@@ -240,20 +240,19 @@
     "going_well": [
       "After-hours speed to lead is 0 min, well ahead of the ≤ 5 min goal.",
       "Missed call rate is 0% (0 of 10), well ahead of the ≤ 10% goal.",
+      "Contact → offer is 50% (2 of 4), well ahead of the 40% goal.",
       "6 MLS offers (LOIs) were sent."
     ],
     "needs_attention": [
-      "2 new leads haven’t been called yet.",
-      "Speed to lead is 2.5 hr vs the ≤ 5 min goal.",
+      "Speed to lead is 6.9 hr vs the ≤ 5 min goal.",
       "Called within 5 min is 33.3% (2 of 6) vs the 80% goal.",
-      "Contact ratio is 50% (3 of 6) vs the 80% goal.",
-      "Contact → offer is 33.3% (1 of 3) vs the 40% goal. This is the biggest drop-off in the funnel.",
-      "…and 1 more card below goal (see below)."
+      "Contact ratio is 66.7% (4 of 6) vs the 80% goal.",
+      "Offer → contract is 0% (0 of 2) vs the 25% goal. This is the biggest drop-off in the funnel."
     ],
     "focus": [
-      "Call the 2 new leads that haven’t been called yet.",
       "Call every new lead within 5 minutes during business hours; turn on an instant new-lead alert for Ann.",
-      "Keep following up until each lead is reached: call, text, and call again the same day."
+      "Keep following up until each lead is reached: call, text, and call again the same day.",
+      "Follow up on every open offer within 24 hours to get it under contract."
     ]
   },
   "warnings": [

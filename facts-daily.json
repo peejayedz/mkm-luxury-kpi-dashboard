@@ -1,19 +1,19 @@
 {
   "period": {
     "mode": "daily",
-    "label": "Dec 6, 2026",
+    "label": "Dec 7, 2026",
     "timezone": "US/Eastern",
-    "from_ms": 1796533200000,
-    "to_ms": 1796619600000
+    "from_ms": 1796619600000,
+    "to_ms": 1796706000000
   },
-  "computed_at_ms": 1796696504807,
-  "generated_at_ms": 1796696504746,
-  "data_as_of": "Dec 7, 2026, 9:21 PM",
+  "computed_at_ms": 1796736455237,
+  "generated_at_ms": 1796736455178,
+  "data_as_of": "Dec 8, 2026, 8:27 AM",
   "data_age_hours": 0,
   "names_and_spend_unlocked": false,
   "leads": {
     "new": 0,
-    "prev_period": 1,
+    "prev_period": 0,
     "by_source": {},
     "not_counted": 0
   },
@@ -22,7 +22,7 @@
       "value": null
     },
     "prev_avg_business_min": {
-      "value": 0
+      "value": null
     },
     "within_5_min_pct": {
       "value": null,
@@ -45,13 +45,13 @@
     "reached": 0
   },
   "calls": {
-    "dials": 3,
-    "connects_60s_plus": 3,
+    "dials": 0,
+    "connects_60s_plus": 0,
     "inbound_missed": 0,
     "missed_rate_pct": {
       "value": 0,
       "num": 0,
-      "den": 1
+      "den": 3
     },
     "returning_callers": 1
   },
@@ -80,18 +80,18 @@
     }
   },
   "mls_offers_lois": {
-    "sent": 0,
+    "sent": 3,
     "prev_period": 0,
     "sent_this_period_now": {
-      "countered": 0,
+      "countered": 1,
       "accepted": 0,
-      "rejected": 0,
+      "rejected": 2,
       "waiting": 0
     },
     "replies_this_period": {
-      "countered": 0,
+      "countered": 1,
       "accepted": 0,
-      "rejected": 0
+      "rejected": 2
     },
     "replies_prev_period": {
       "countered": 0,
@@ -99,7 +99,7 @@
       "rejected": 0
     },
     "waiting_now_all": 13,
-    "countered_open_now": 7,
+    "countered_open_now": 8,
     "total_offered": "locked (no passphrase)",
     "list": "locked (no passphrase)",
     "replies_list": "locked (no passphrase)",
@@ -112,7 +112,7 @@
     "under_contract": 0
   },
   "voice_ai": {
-    "calls": 1,
+    "calls": 2,
     "transferred": 0,
     "booked": 0,
     "became_lead": 0,
@@ -124,7 +124,8 @@
   "missed_calls": [],
   "dashboard_summary": {
     "going_well": [
-      "Missed call rate is 0% (0 of 1), well ahead of the ≤ 10% goal."
+      "Missed call rate is 0% (0 of 3), well ahead of the ≤ 10% goal.",
+      "3 MLS offers (LOIs) were sent."
     ],
     "needs_attention": [
       "No new leads came in during these dates."

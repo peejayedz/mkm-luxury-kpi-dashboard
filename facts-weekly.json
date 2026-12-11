@@ -6,9 +6,9 @@
     "from_ms": 1796360400000,
     "to_ms": 1796965200000
   },
-  "computed_at_ms": 1796976005474,
-  "generated_at_ms": 1796976005364,
-  "data_as_of": "Dec 11, 2026, 3:00 AM",
+  "computed_at_ms": 1797014622439,
+  "generated_at_ms": 1797014622300,
+  "data_as_of": "Dec 11, 2026, 1:43 PM",
   "data_age_hours": 0,
   "names_and_spend_unlocked": false,
   "leads": {
@@ -87,9 +87,9 @@
     "sent": 5,
     "prev_period": 20,
     "sent_this_period_now": {
-      "countered": 1,
+      "countered": 2,
       "accepted": 0,
-      "rejected": 2,
+      "rejected": 6,
       "waiting": 2
     },
     "replies_this_period": {

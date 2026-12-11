@@ -1,5 +1,5 @@
-import { CONFIG } from './config.mjs?v=v3p';
-import { OTHER_REP, SOURCES, prepare, attachMoney, spendInRange, computeAll, sourceScorecard, repScorecard, funnel, executiveSummary, sources, presetRange, customRange, previousRange, fmtDate, todayParts, SUMMARY_GOALS } from './kpi-core.mjs?v=v3p';
+import { CONFIG } from './config.mjs?v=v3q';
+import { OTHER_REP, SOURCES, prepare, attachMoney, spendInRange, computeAll, sourceScorecard, repScorecard, funnel, executiveSummary, sources, presetRange, customRange, previousRange, fmtDate, todayParts, SUMMARY_GOALS } from './kpi-core.mjs?v=v3q';
 
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -25,9 +25,9 @@ const INFO = {
   offers: { t: 'Offers made', what: 'New leads we made an offer to.', how: 'The rep submitted the Offer Script form (tag “offer-made”), or the card reached Perfect Presentation or later. MLS offers logged with the MLS button count here too.', src: 'GHL Offer Script form / tag + pipeline stage.', moves: 'Making offers and logging them with the Offer Script.', needs: "Add the tag offer-made (moves the card to Perfect Presentation) and type the amount in the Offer Amount field." },
   lois: { t: 'MLS offers sent', what: 'Letters of intent (LOIs) sent on MLS listings in the selected dates.', how: 'One row per LOI in the Bot Log sheet (MLS Offers tab), counted by the date it was sent. Rows with a blank status (never sent) are left out; a reply logged with no Date sent is counted on its status date (marked “(?)”). Shown under All sources and MLS; not split by rep.', src: 'Bot Log sheet, logged by Zacky from the team’s Signal messages.', moves: 'Sending offers on MLS listings and logging them.', needs: 'Zacky logs each LOI: date sent, address, offer, list price, sent by and status.' },
   loiOffered: { t: 'Total offered (LOIs)', what: 'The total of the offer amounts on the LOIs sent in these dates.', how: 'Sum of the Offer column for the LOIs counted in MLS offers sent. LOIs with no amount logged yet add nothing.', src: 'Bot Log sheet (MLS Offers tab).', moves: 'Logging the offer amount on every LOI.', needs: 'Zacky fills in the offer amount for each LOI.' },
-  loiCountered: { t: 'LOIs countered', what: 'LOIs sent in these dates where the seller came back with a lower price (a counter below the list price). Open the list to see each counter.', how: 'LOIs counted in MLS offers sent whose status is Countered. A “counter” at the full list price is logged as Rejected.', src: 'Bot Log sheet (MLS Offers tab).', moves: 'Sellers responding to offers.', needs: 'Zacky updates the status when a counter comes in.' },
-  loiAccepted: { t: 'LOIs accepted', what: 'LOIs sent in these dates that were accepted or went under contract.', how: 'LOIs counted in MLS offers sent whose status is Accepted or Under contract.', src: 'Bot Log sheet (MLS Offers tab).', moves: 'Offers that turn into deals.', needs: 'Zacky updates the status when an offer is accepted or goes under contract.' },
-  loiRejected: { t: 'LOIs rejected', what: 'LOIs sent in these dates that were turned down or taken off the list (too low, no counter, seller went elsewhere).', how: 'LOIs counted in MLS offers sent whose status is Rejected or Dead.', src: 'Bot Log sheet (MLS Offers tab).', moves: 'Offers closer to what sellers will take.', needs: 'Zacky updates the status when the agent says no or the team takes it off the list.' },
+  loiCountered: { t: 'LOIs countered', what: 'Counters that came in during these dates: the seller came back with a lower price (a counter below the list price), whenever the LOI was sent. Open the list to see each counter.', how: 'LOIs whose status is Countered and whose status date (the day the counter came in) falls in these dates. A “counter” at the full list price is logged as Rejected.', src: 'Bot Log sheet (MLS Offers tab).', moves: 'Sellers responding to offers.', needs: 'Zacky updates the status when a counter comes in.' },
+  loiAccepted: { t: 'LOIs accepted', what: 'LOIs accepted or gone under contract during these dates, whenever they were sent.', how: 'LOIs whose status is Accepted or Under contract and whose status date falls in these dates.', src: 'Bot Log sheet (MLS Offers tab).', moves: 'Offers that turn into deals.', needs: 'Zacky updates the status when an offer is accepted or goes under contract.' },
+  loiRejected: { t: 'LOIs rejected', what: 'LOIs turned down or taken off the list during these dates (too low, no counter, seller went elsewhere), whenever they were sent.', how: 'LOIs whose status is Rejected or Dead and whose status date falls in these dates.', src: 'Bot Log sheet (MLS Offers tab).', moves: 'Offers closer to what sellers will take.', needs: 'Zacky updates the status when the agent says no or the team takes it off the list.' },
   loiWaiting: { t: 'Still waiting', what: 'LOIs sent in these dates with no answer yet from the agent or seller.', how: 'LOIs counted in MLS offers sent whose status is still Sent.', src: 'Bot Log sheet (MLS Offers tab).', moves: 'Following up with the agents.', needs: 'Zacky updates the status as answers come in.' },
   contactToOffer: { t: 'Contact → offer', goal: 'Starting goal: 40%', what: 'Of the leads we reached, how many got an offer.', how: 'Offers made ÷ contacted leads.', src: 'GHL.', moves: 'Turning conversations into offers.', needs: "Tag offer-made on every offer." },
   offerToContract: { t: 'Offer → contract', goal: 'Starting goal: 25%', what: 'Of the offers we made, how many went under contract.', how: 'Under contract (or purchased) ÷ offers made.', src: 'GHL pipeline stage.', moves: 'Moving the card to Under Contract.', needs: "Add contract-sent when the contract goes out, and move the card to Under Contract when it's signed." },
@@ -65,12 +65,12 @@ const ROWS = [
   // v3g: Mario's order (Nov 23 call): leads in, deal funnel, ROAS, results, then after-hours & lead quality
   ['Leads in', ['newLeads', 'speedToLead', 'within5', 'contactRate']],
   ['Deal funnel', ['offers', 'contactToOffer', 'offerToContract', 'contractToPurchase']],
-  // v3k (Nov 30 call): Sent → Countered → Accepted → Rejected (+ still waiting); total offered moved down
-  ['MLS offers (LOIs)', ['lois', 'loiCountered', 'loiAccepted', 'loiRejected', 'loiWaiting']],
   ['Ad spend & ROAS', ['adSpend', 'costPerLead', 'costPerAcq', 'roas'], true],
   ['Results', ['contracts', 'purchased', 'totalProfit', 'profitPerDeal']],
   ['After hours & lead quality', ['afterLeads', 'afterSpeed', 'afterContactRate', 'excluded']],
   ['Activity & health', ['dials', 'dialsPerLead', 'missedRate', 'returning', 'dead', 'loiOffered']],
+  // v3k (Nov 30 call): Sent → Countered → Accepted → Rejected (+ still waiting). v3q (Eli tracker 'Put LOI on the lower part'): moved down
+  ['MLS offers (LOIs)', ['lois', 'loiCountered', 'loiAccepted', 'loiRejected', 'loiWaiting']],
   ['Voice AI', ['aiCalls', 'aiAvgDuration', 'aiTotalTime', 'aiCallers', 'aiBecameLead', 'aiBooked', 'aiTransferred', 'aiShort'], 'voice'],
 ];
 
@@ -201,7 +201,7 @@ function spendMissingNote() {
   const t = todayParts(tz()); const y = t.m === 1 ? t.y - 1 : t.y, m = t.m === 1 ? 12 : t.m - 1;
   const key = `${y}-${String(m).padStart(2, '0')}`;
   // v3i: a source isn't flagged for months before it started (Mailers and M Software began Nov 2026)
-  const need = (st.source === 'all' ? ['PPC', 'Mailers', 'M Software'] : [st.source]).filter(src => !CONFIG.spendStartMonth?.[src] || key >= CONFIG.spendStartMonth[src]);
+  const need = (st.source === 'all' ? ['PPC', 'Facebook', 'Mailers', 'M Software'] : [st.source]).filter(src => !CONFIG.spendStartMonth?.[src] || key >= CONFIG.spendStartMonth[src]);
   const missing = need.filter(src => !(P.money.spend || []).some(r => r.month === key && r.source === src));
   return missing.length ? `${MONTHS[m - 1]} ad spend hasn’t been entered for ${missing.join(', ')} yet.` : null;
 }
@@ -230,7 +230,7 @@ const SAY = {
   contracts: t => t.value ? `${pl(t.value, 'deal')} went under contract.` : 'No deals went under contract.',
   purchased: t => t.value ? `${pl(t.value, 'deal')} closed.` : 'No deals closed in these dates.',
   lois: t => t.value != null ? `${pl(t.value, 'MLS offer')} (LOIs) sent.` : '',
-  loiCountered: t => t.value != null ? `${pl(t.value, 'seller')} came back with a counter.` : '',
+  loiCountered: t => t.value != null ? `${pl(t.value, 'seller')} came back with a counter in these dates.` : '',
   loiAccepted: t => t.value != null ? `${pl(t.value, 'LOI')} accepted.` : '',
   loiRejected: t => t.value != null ? `${pl(t.value, 'LOI')} turned down or taken off the list.` : '',
   loiWaiting: t => t.value != null ? `${pl(t.value, 'LOI')} still waiting on an answer.` : '',

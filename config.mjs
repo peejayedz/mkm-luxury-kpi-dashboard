@@ -22,9 +22,9 @@ export const CONFIG = {
   // Anything they own or dial still counts in the totals, shown as "Other (admins)".
   hiddenReps: ['mHyQQ2PAwUU1GD8T3APS', 'tbRLBAsNTVfjZ2UdHoGR'],
   // Monthly ad spend sheet (Month | Lead source | Amount). Read by the sync; linked from the Ad spend list.
-  spendSheetUrl: '',
+  spendSheetUrl: 'https://docs.google.com/spreadsheets/d/10VRur_wo-Ii9WIAdBXNsRO1Adf9V5MWAzmhyR64EiFw/edit#gid=1611297888',
   // v3i: first month each source had spend; earlier months aren't flagged as missing.
-  spendStartMonth: { Mailers: '2026-11', 'M Software': '2026-11' },
+  spendStartMonth: { Mailers: '2026-11', 'M Software': '2026-11', Facebook: '2026-12' },
   // v3h: Bot Log sheet tabs (the sheet link itself is the repo secret BOTLOG_SHEET_URL).
   botLog: { offersGid: 0, costsGid: 1 },
   // GHL form for logging an MLS offer by hand. Shows the "+ Log MLS offer" button when set.

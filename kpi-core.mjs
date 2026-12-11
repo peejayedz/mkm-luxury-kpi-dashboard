@@ -224,7 +224,8 @@ export function prepare(data, opts = {}) {
   });
   // v3h: MLS offers (LOIs) from the Bot Log: public part is the sent date and status; address and amounts
   // come from the encrypted part (attachMoney).
-  const mlsOffers = (data.mlsOffers || []).map(o => { const [y, m, d] = o.sent.split('-').map(Number); return { ...o, sentAt: zonedMidnight(y, m, d, tz) }; });
+  const dayAt = s => { const [y, m, d] = String(s || '').split('-').map(Number); return y && m && d ? zonedMidnight(y, m, d, tz) : null; };
+  const mlsOffers = (data.mlsOffers || []).map(o => { const sentAt = dayAt(o.sent); return { ...o, sentAt, statusAt: dayAt(o.statusDate) ?? sentAt }; });
   return { ...data, leads, calls, appts, voice, mlsOffers, stageById, pipeById, userById, money: null };
 }
 
@@ -333,14 +334,17 @@ export function computeAll(P, f, tz = P.timezone) {
   // v3h: MLS offers (LOIs) sent in these dates. Not tied to a GHL lead or rep, so only under All sources / MLS.
   const loiScope = (!f.source || f.source === 'all' || f.source === 'MLS') && !repFiltered;
   const lois = loiScope ? (P.mlsOffers || []).filter(o => inRange(o.sentAt, f)).sort((a, b) => b.sentAt - a.sentAt) : [];
+  // v3q (Mario, Dec 7/10): counters, accepts and rejects count on the day the ANSWER came in (status date),
+  // whatever week the LOI was sent — a counter that came in this week shows this week. Sent / waiting stay by sent date.
+  const replies = loiScope ? (P.mlsOffers || []).filter(o => !/^sent$/i.test(o.status) && inRange(o.statusAt, f)).sort((a, b) => b.statusAt - a.statusAt) : [];
 
   const t = {
     lois: { value: loiScope ? lois.length : null, rows: lois, kind: 'mls', notScoped: !loiScope },
     loiOffered: { ...money(!loiScope || locked ? null : lois.reduce((s, o) => s + (o.offer || 0), 0)), unit: '$', rows: lois, kind: 'mls', notScoped: !loiScope },
-    loiCountered: { value: loiScope ? lois.filter(o => o.status === 'Countered').length : null, rows: lois.filter(o => o.status === 'Countered'), kind: 'mls', notScoped: !loiScope },
-    loiAccepted: { value: loiScope ? lois.filter(o => /^(accepted|under contract)$/i.test(o.status)).length : null, rows: lois.filter(o => /^(accepted|under contract)$/i.test(o.status)), kind: 'mls', notScoped: !loiScope },
+    loiCountered: { value: loiScope ? replies.filter(o => o.status === 'Countered').length : null, rows: replies.filter(o => o.status === 'Countered'), kind: 'mls', notScoped: !loiScope },
+    loiAccepted: { value: loiScope ? replies.filter(o => /^(accepted|under contract)$/i.test(o.status)).length : null, rows: replies.filter(o => /^(accepted|under contract)$/i.test(o.status)), kind: 'mls', notScoped: !loiScope },
     // v3k (Nov 30 call): rejected = turned down or taken off the list; waiting = sent, no answer yet.
-    loiRejected: { value: loiScope ? lois.filter(o => /^(rejected|dead)$/i.test(o.status)).length : null, rows: lois.filter(o => /^(rejected|dead)$/i.test(o.status)), kind: 'mls', notScoped: !loiScope },
+    loiRejected: { value: loiScope ? replies.filter(o => /^(rejected|dead)$/i.test(o.status)).length : null, rows: replies.filter(o => /^(rejected|dead)$/i.test(o.status)), kind: 'mls', notScoped: !loiScope },
     loiWaiting: { value: loiScope ? lois.filter(o => /^sent$/i.test(o.status)).length : null, rows: lois.filter(o => /^sent$/i.test(o.status)), kind: 'mls', notScoped: !loiScope },
     newLeads: { value: cohort.length, rows: cohort, kind: 'lead' },
     speedToLead: { calledN: dialed.length, eligibleN: dialed.length + notDialed.length, value: avg(dialed.map(l => l.stlBiz)), unit: 'min', rows: [...notDialed, ...[...dialed].sort((a, b) => b.stlBiz - a.stlBiz), ...bookedFirstRows], kind: 'stl', lowerIsBetter: true },

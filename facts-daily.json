@@ -6,9 +6,9 @@
     "from_ms": 1796792400000,
     "to_ms": 1796878800000
   },
-  "computed_at_ms": 1796918417247,
-  "generated_at_ms": 1796918417186,
-  "data_as_of": "Dec 10, 2026, 11:00 AM",
+  "computed_at_ms": 1796962278579,
+  "generated_at_ms": 1796962278517,
+  "data_as_of": "Dec 10, 2026, 11:11 PM",
   "data_age_hours": 0,
   "names_and_spend_unlocked": false,
   "leads": {
@@ -100,7 +100,7 @@
       "accepted": 0,
       "rejected": 0
     },
-    "waiting_now_all": 12,
+    "waiting_now_all": 14,
     "countered_open_now": 8,
     "total_offered": "locked (no passphrase)",
     "list": "locked (no passphrase)",

@@ -1,52 +1,51 @@
 {
   "period": {
     "mode": "weekly",
-    "label": "Dec 5, 2026 – Dec 11, 2026",
+    "label": "Dec 6, 2026 – Dec 12, 2026",
     "timezone": "US/Eastern",
-    "from_ms": 1796446800000,
-    "to_ms": 1797051600000
+    "from_ms": 1796533200000,
+    "to_ms": 1797138000000
   },
-  "computed_at_ms": 1797129291588,
-  "generated_at_ms": 1797129291476,
-  "data_as_of": "Dec 12, 2026, 9:34 PM",
+  "computed_at_ms": 1797141927158,
+  "generated_at_ms": 1797141926934,
+  "data_as_of": "Dec 13, 2026, 1:05 AM",
   "data_age_hours": 0,
   "names_and_spend_unlocked": false,
   "leads": {
-    "new": 9,
-    "prev_period": 5,
+    "new": 8,
+    "prev_period": 6,
     "by_source": {
       "Mailers": 3,
-      "M Software": 5,
-      "Facebook": 1
+      "M Software": 5
     },
     "not_counted": 0
   },
   "speed": {
     "avg_business_min": {
-      "value": 35.3
+      "value": 47
     },
     "prev_avg_business_min": {
-      "value": 494
+      "value": 411.7
     },
     "within_5_min_pct": {
-      "value": 11.1,
-      "num": 1,
-      "den": 9
+      "value": 0,
+      "num": 0,
+      "den": 8
     },
     "not_called_yet": 5,
     "waited_30_plus": 2,
-    "after_hours_leads": 3,
+    "after_hours_leads": 2,
     "after_hours_avg_min_from_9am": {
-      "value": 0
+      "value": null
     }
   },
   "contact": {
     "contact_ratio_pct": {
-      "value": 66.7,
-      "num": 6,
-      "den": 9
+      "value": 62.5,
+      "num": 5,
+      "den": 8
     },
-    "reached": 6
+    "reached": 5
   },
   "calls": {
     "dials": 9,
@@ -75,7 +74,7 @@
     "contact_to_offer_pct": {
       "value": 0,
       "num": 0,
-      "den": 6
+      "den": 5
     },
     "offer_to_contract_pct": {
       "value": null,
@@ -85,7 +84,7 @@
   },
   "mls_offers_lois": {
     "sent": 5,
-    "prev_period": 18,
+    "prev_period": 6,
     "sent_this_period_now": {
       "countered": 1,
       "accepted": 0,
@@ -98,9 +97,9 @@
       "rejected": 3
     },
     "replies_prev_period": {
-      "countered": 4,
+      "countered": 2,
       "accepted": 0,
-      "rejected": 10
+      "rejected": 7
     },
     "waiting_now_all": 14,
     "countered_open_now": 8,
@@ -124,24 +123,6 @@
   },
   "money": "locked (no passphrase)",
   "lead_list": [
-    {
-      "name": null,
-      "source": "Facebook",
-      "came_in": "Sat 5:49 PM",
-      "came_in_by_call": false,
-      "after_hours": true,
-      "called_in_biz_min": 0,
-      "booked_before_call": false,
-      "not_called_yet": false,
-      "dials": 3,
-      "reached": true,
-      "how_reached": "Other channel",
-      "stage": "Engaged",
-      "offer_made": false,
-      "under_contract": false,
-      "closed": false,
-      "owner": "Annemarie Lee"
-    },
     {
       "name": null,
       "source": "Mailers",
@@ -298,14 +279,13 @@
   ],
   "dashboard_summary": {
     "going_well": [
-      "After-hours speed to lead is 0 min, well ahead of the ≤ 5 min goal.",
       "5 MLS offers (LOIs) were sent."
     ],
     "needs_attention": [
       "5 new leads haven’t been called yet.",
-      "Speed to lead is 35 min vs the ≤ 5 min goal.",
-      "Called within 5 min is 11.1% (1 of 9) vs the 80% goal.",
-      "Contact ratio is 66.7% (6 of 9) vs the 80% goal.",
+      "Speed to lead is 47 min vs the ≤ 5 min goal.",
+      "Called within 5 min is 0% (0 of 8) vs the 80% goal.",
+      "Contact ratio is 62.5% (5 of 8) vs the 80% goal.",
       "Missed call rate is 16.7% (1 of 6) vs the ≤ 10% goal.",
       "…and 1 more card below goal (see below)."
     ],

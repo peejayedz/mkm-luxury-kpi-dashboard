@@ -1,14 +1,14 @@
 {
   "period": {
     "mode": "weekly",
-    "label": "Dec 6, 2026 – Dec 12, 2026",
+    "label": "Dec 7, 2026 – Dec 13, 2026",
     "timezone": "US/Eastern",
-    "from_ms": 1796533200000,
-    "to_ms": 1797138000000
+    "from_ms": 1796619600000,
+    "to_ms": 1797224400000
   },
-  "computed_at_ms": 1797214905340,
-  "generated_at_ms": 1797214905243,
-  "data_as_of": "Dec 13, 2026, 9:21 PM",
+  "computed_at_ms": 1797240874801,
+  "generated_at_ms": 1797240874709,
+  "data_as_of": "Dec 14, 2026, 4:34 AM",
   "data_age_hours": 0,
   "names_and_spend_unlocked": false,
   "leads": {
@@ -48,13 +48,13 @@
     "reached": 5
   },
   "calls": {
-    "dials": 9,
-    "connects_60s_plus": 4,
+    "dials": 6,
+    "connects_60s_plus": 1,
     "inbound_missed": 1,
     "missed_rate_pct": {
-      "value": 16.7,
+      "value": 20,
       "num": 1,
-      "den": 6
+      "den": 5
     },
     "returning_callers": 2
   },
@@ -115,11 +115,11 @@
     "under_contract": 0
   },
   "voice_ai": {
-    "calls": 4,
+    "calls": 3,
     "transferred": 0,
     "booked": 0,
     "became_lead": 0,
-    "under_30s": 3
+    "under_30s": 2
   },
   "money": "locked (no passphrase)",
   "lead_list": [
@@ -286,7 +286,7 @@
       "Speed to lead is 47 min vs the ≤ 5 min goal.",
       "Called within 5 min is 0% (0 of 8) vs the 80% goal.",
       "Contact ratio is 62.5% (5 of 8) vs the 80% goal.",
-      "Missed call rate is 16.7% (1 of 6) vs the ≤ 10% goal.",
+      "Missed call rate is 20% (1 of 5) vs the ≤ 10% goal.",
       "…and 1 more card below goal (see below)."
     ],
     "focus": [

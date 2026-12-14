@@ -1,19 +1,19 @@
 {
   "period": {
     "mode": "daily",
-    "label": "Dec 12, 2026",
+    "label": "Dec 13, 2026",
     "timezone": "US/Eastern",
-    "from_ms": 1797051600000,
-    "to_ms": 1797138000000
+    "from_ms": 1797138000000,
+    "to_ms": 1797224400000
   },
-  "computed_at_ms": 1797214905296,
-  "generated_at_ms": 1797214905243,
-  "data_as_of": "Dec 13, 2026, 9:21 PM",
+  "computed_at_ms": 1797240874761,
+  "generated_at_ms": 1797240874709,
+  "data_as_of": "Dec 14, 2026, 4:34 AM",
   "data_age_hours": 0,
   "names_and_spend_unlocked": false,
   "leads": {
     "new": 0,
-    "prev_period": 1,
+    "prev_period": 0,
     "by_source": {},
     "not_counted": 0
   },

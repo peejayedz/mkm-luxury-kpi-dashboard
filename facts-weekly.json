@@ -6,9 +6,9 @@
     "from_ms": 1796619600000,
     "to_ms": 1797224400000
   },
-  "computed_at_ms": 1797246692779,
-  "generated_at_ms": 1797246692640,
-  "data_as_of": "Dec 14, 2026, 6:11 AM",
+  "computed_at_ms": 1797246873701,
+  "generated_at_ms": 1797246873400,
+  "data_as_of": "Dec 14, 2026, 6:14 AM",
   "data_age_hours": 0,
   "names_and_spend_unlocked": false,
   "leads": {
@@ -291,7 +291,7 @@
     ],
     "focus": [
       "Call the 5 new leads that haven’t been called yet.",
-      "Call every new lead within 5 minutes during business hours; turn on an instant new-lead alert for Ann.",
+      "Call every new lead within 5 minutes during business hours; Ann gets a text the moment a new lead comes in.",
       "Keep following up until each lead is reached: call, text, and call again the same day."
     ]
   },

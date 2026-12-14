@@ -417,8 +417,8 @@ export const sources = P => [...SOURCES, ...(P.leads.some(l => l.source === 'Unk
 // Pure rules over the tiles, so the summary always matches the cards. Each item can point at a tile
 // (clicking it opens that tile's list).
 export const SUMMARY_GOALS = [
-  { k: 'speedToLead', label: 'Speed to lead', goal: 5, lower: true, unit: 'min', focus: 'Call every new lead within 5 minutes during business hours; turn on an instant new-lead alert for {rep}.' },
-  { k: 'within5', label: 'Called within 5 min', goal: 80, unit: '%', focus: 'Call every new lead within 5 minutes during business hours; turn on an instant new-lead alert for {rep}.' },
+  { k: 'speedToLead', label: 'Speed to lead', goal: 5, lower: true, unit: 'min', focus: 'Call every new lead within 5 minutes during business hours; {rep} gets a text the moment a new lead comes in.' },
+  { k: 'within5', label: 'Called within 5 min', goal: 80, unit: '%', focus: 'Call every new lead within 5 minutes during business hours; {rep} gets a text the moment a new lead comes in.' },
   { k: 'contactRate', label: 'Contact ratio', goal: 80, unit: '%', focus: 'Keep following up until each lead is reached: call, text, and call again the same day.' },
   { k: 'afterSpeed', label: 'After-hours speed to lead', goal: 5, lower: true, unit: 'min', focus: 'Call after-hours leads first thing at 9 AM, or let the Voice AI transfer or book them.' },
   { k: 'missedRate', label: 'Missed call rate', goal: 10, lower: true, unit: '%', focus: 'Answer or return every inbound call fast; a missed call is a lost seller.' },
@@ -462,7 +462,7 @@ export function executiveSummary(tiles, fun, ctx = {}) {
   if (tiles.excluded?.value) { const n = tiles.excluded.value, tt = tiles.excluded.rows.filter(r => r.excluded === 'Team test').length, j = n - tt; const parts = [j ? `${j} junk or repeat call${j > 1 ? 's' : ''}` : '', tt ? `${tt} team test${tt > 1 ? 's' : ''}` : ''].filter(Boolean); good.push({ text: `${parts.join(' and ')} ${n > 1 ? 'were' : 'was'} kept out of the numbers.`, tile: 'excluded' }); }
   const unknown = (tiles.newLeads.rows || []).filter(l => l.source === 'Unknown').length;
   if (unknown) { data.push({ text: unknown > 1 ? `${unknown} leads have no source tag, so they don’t show under any lead source.` : '1 lead has no source tag, so it doesn’t show under any lead source.', tile: 'newLeads' }); addFocus('Tag every new lead with its source (ppc, mailers, mls, drive by, referral, outbound, m software).'); }
-  if (ctx.spendMissing) { data.push({ text: ctx.spendMissing }); addFocus('Ann: add each month’s spend for PPC, Mailers and M Software so cost per lead and ROAS fill in.'); }
+  if (ctx.spendMissing) { data.push({ text: ctx.spendMissing }); addFocus('Add the missing spend (Facebook in the ad spend sheet; Mailers and M Software invoices to the Bot Log) so cost per lead and ROAS fill in.'); }
   if (!focus.length) focus.push('Keep it up: hold speed to lead under 5 minutes and keep making offers.');
   const MAX = 5, extra = Math.max(0, perf.length - MAX);
   const attention = [...perf.slice(0, MAX), ...(extra ? [{ text: `…and ${extra} more card${extra > 1 ? 's' : ''} below goal (see below).`, more: true }] : []), ...data];

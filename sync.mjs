@@ -351,7 +351,8 @@ for (const v of voiceLogs || []) {
   });
   if (v.summary) voicePii[v.id || v._id] = String(v.summary).slice(0, 600);
   if (v.contactId && !contacts[v.contactId]) {
-    contacts[v.contactId] = await optional(`voice contact ${v.contactId}`, async () => (await ghl(`/contacts/${v.contactId}`)).contact || {}, {});
+    // A caller's contact deleted in GHL since the call: nothing to look up, so skip quietly (no dashboard note).
+    contacts[v.contactId] = await optional(`voice contact ${v.contactId}`, async () => { try { return (await ghl(`/contacts/${v.contactId}`)).contact || {}; } catch (e) { if (/contact not found/i.test(e.message)) return {}; throw e; } }, {});
     if (!contacts[v.contactId].phone && v.fromNumber) contacts[v.contactId].phone = v.fromNumber;
     contactIds.push(v.contactId);
   }

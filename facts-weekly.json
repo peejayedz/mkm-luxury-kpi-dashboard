@@ -6,9 +6,9 @@
     "from_ms": 1796619600000,
     "to_ms": 1797224400000
   },
-  "computed_at_ms": 1797246873701,
-  "generated_at_ms": 1797246873400,
-  "data_as_of": "Dec 14, 2026, 6:14 AM",
+  "computed_at_ms": 1797261107765,
+  "generated_at_ms": 1797261107667,
+  "data_as_of": "Dec 14, 2026, 10:11 AM",
   "data_age_hours": 0,
   "names_and_spend_unlocked": false,
   "leads": {
@@ -70,7 +70,7 @@
     "offers": 0,
     "contracts": 0,
     "closed": 0,
-    "dead": 0,
+    "dead": 1,
     "contact_to_offer_pct": {
       "value": 0,
       "num": 0,
@@ -243,7 +243,7 @@
       "dials": 0,
       "reached": false,
       "how_reached": null,
-      "stage": "Not Engaged",
+      "stage": "Dead | Lost | Undesirable Leads",
       "offer_made": false,
       "under_contract": false,
       "closed": false,

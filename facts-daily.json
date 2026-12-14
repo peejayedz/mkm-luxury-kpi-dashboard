@@ -6,9 +6,9 @@
     "from_ms": 1797138000000,
     "to_ms": 1797224400000
   },
-  "computed_at_ms": 1797246234431,
-  "generated_at_ms": 1797246234379,
-  "data_as_of": "Dec 14, 2026, 6:03 AM",
+  "computed_at_ms": 1797246692716,
+  "generated_at_ms": 1797246692640,
+  "data_as_of": "Dec 14, 2026, 6:11 AM",
   "data_age_hours": 0,
   "names_and_spend_unlocked": false,
   "leads": {
@@ -131,7 +131,5 @@
       "Check lead flow: every new seller who calls in should get an opportunity in the Seller Leads pipeline."
     ]
   },
-  "warnings": [
-    "voice contact 2xK1kInAsfZyI8XNn7io: GHL 400 on /contacts/2xK1kInAsfZyI8XNn7io: {\"message\":\"Contact not found for id:2xK1kInAsfZyI8XNn7io\",\"error\":\"Bad Request\",\"statusCode\":400}"
-  ]
+  "warnings": []
 }

@@ -6,9 +6,9 @@
     "from_ms": 1796619600000,
     "to_ms": 1797224400000
   },
-  "computed_at_ms": 1797246234475,
-  "generated_at_ms": 1797246234379,
-  "data_as_of": "Dec 14, 2026, 6:03 AM",
+  "computed_at_ms": 1797246692779,
+  "generated_at_ms": 1797246692640,
+  "data_as_of": "Dec 14, 2026, 6:11 AM",
   "data_age_hours": 0,
   "names_and_spend_unlocked": false,
   "leads": {
@@ -295,7 +295,5 @@
       "Keep following up until each lead is reached: call, text, and call again the same day."
     ]
   },
-  "warnings": [
-    "voice contact 2xK1kInAsfZyI8XNn7io: GHL 400 on /contacts/2xK1kInAsfZyI8XNn7io: {\"message\":\"Contact not found for id:2xK1kInAsfZyI8XNn7io\",\"error\":\"Bad Request\",\"statusCode\":400}"
-  ]
+  "warnings": []
 }

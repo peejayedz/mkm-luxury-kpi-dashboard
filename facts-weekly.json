@@ -1,19 +1,19 @@
 {
   "period": {
     "mode": "weekly",
-    "label": "Dec 7, 2026 – Dec 13, 2026",
+    "label": "Dec 8, 2026 – Dec 14, 2026",
     "timezone": "US/Eastern",
-    "from_ms": 1796619600000,
-    "to_ms": 1797224400000
+    "from_ms": 1796706000000,
+    "to_ms": 1797310800000
   },
-  "computed_at_ms": 1797261107765,
-  "generated_at_ms": 1797261107667,
-  "data_as_of": "Dec 14, 2026, 10:11 AM",
+  "computed_at_ms": 1797318297110,
+  "generated_at_ms": 1797318296997,
+  "data_as_of": "Dec 15, 2026, 2:04 AM",
   "data_age_hours": 0,
   "names_and_spend_unlocked": false,
   "leads": {
     "new": 8,
-    "prev_period": 6,
+    "prev_period": 5,
     "by_source": {
       "Mailers": 3,
       "M Software": 5
@@ -25,7 +25,7 @@
       "value": 47
     },
     "prev_avg_business_min": {
-      "value": 411.7
+      "value": 484.8
     },
     "within_5_min_pct": {
       "value": 0,
@@ -52,11 +52,11 @@
     "connects_60s_plus": 1,
     "inbound_missed": 1,
     "missed_rate_pct": {
-      "value": 20,
+      "value": 50,
       "num": 1,
-      "den": 5
+      "den": 2
     },
-    "returning_callers": 2
+    "returning_callers": 1
   },
   "appointments": {
     "booked": 0,
@@ -83,23 +83,23 @@
     }
   },
   "mls_offers_lois": {
-    "sent": 5,
-    "prev_period": 6,
+    "sent": 0,
+    "prev_period": 10,
     "sent_this_period_now": {
-      "countered": 1,
+      "countered": 0,
       "accepted": 0,
-      "rejected": 3,
-      "waiting": 2
+      "rejected": 1,
+      "waiting": 0
     },
     "replies_this_period": {
-      "countered": 1,
+      "countered": 0,
       "accepted": 0,
-      "rejected": 3
+      "rejected": 1
     },
     "replies_prev_period": {
-      "countered": 2,
+      "countered": 3,
       "accepted": 0,
-      "rejected": 7
+      "rejected": 9
     },
     "waiting_now_all": 14,
     "countered_open_now": 8,
@@ -115,11 +115,11 @@
     "under_contract": 0
   },
   "voice_ai": {
-    "calls": 3,
+    "calls": 1,
     "transferred": 0,
     "booked": 0,
     "became_lead": 0,
-    "under_30s": 2
+    "under_30s": 1
   },
   "money": "locked (no passphrase)",
   "lead_list": [
@@ -278,15 +278,13 @@
     }
   ],
   "dashboard_summary": {
-    "going_well": [
-      "5 MLS offers (LOIs) were sent."
-    ],
+    "going_well": [],
     "needs_attention": [
       "5 new leads haven’t been called yet.",
       "Speed to lead is 47 min vs the ≤ 5 min goal.",
       "Called within 5 min is 0% (0 of 8) vs the 80% goal.",
       "Contact ratio is 62.5% (5 of 8) vs the 80% goal.",
-      "Missed call rate is 20% (1 of 5) vs the ≤ 10% goal.",
+      "Missed call rate is 50% (1 of 2) vs the ≤ 10% goal.",
       "…and 1 more card below goal (see below)."
     ],
     "focus": [

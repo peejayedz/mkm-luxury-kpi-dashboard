@@ -6,9 +6,9 @@
     "from_ms": 1796706000000,
     "to_ms": 1797310800000
   },
-  "computed_at_ms": 1797331880052,
-  "generated_at_ms": 1797331879914,
-  "data_as_of": "Dec 15, 2026, 5:51 AM",
+  "computed_at_ms": 1797389662705,
+  "generated_at_ms": 1797389662594,
+  "data_as_of": "Dec 15, 2026, 9:54 PM",
   "data_age_hours": 0,
   "names_and_spend_unlocked": false,
   "leads": {
@@ -41,11 +41,11 @@
   },
   "contact": {
     "contact_ratio_pct": {
-      "value": 62.5,
-      "num": 5,
+      "value": 75,
+      "num": 6,
       "den": 8
     },
-    "reached": 5
+    "reached": 6
   },
   "calls": {
     "dials": 6,
@@ -74,7 +74,7 @@
     "contact_to_offer_pct": {
       "value": 0,
       "num": 0,
-      "den": 5
+      "den": 6
     },
     "offer_to_contract_pct": {
       "value": null,
@@ -83,18 +83,18 @@
     }
   },
   "mls_offers_lois": {
-    "sent": 0,
+    "sent": 1,
     "prev_period": 10,
     "sent_this_period_now": {
       "countered": 0,
       "accepted": 0,
-      "rejected": 1,
+      "rejected": 2,
       "waiting": 0
     },
     "replies_this_period": {
       "countered": 0,
       "accepted": 0,
-      "rejected": 1
+      "rejected": 2
     },
     "replies_prev_period": {
       "countered": 3,
@@ -241,8 +241,8 @@
       "booked_before_call": false,
       "not_called_yet": true,
       "dials": 0,
-      "reached": false,
-      "how_reached": null,
+      "reached": true,
+      "how_reached": "SMS reply",
       "stage": "Dead | Lost | Undesirable Leads",
       "offer_made": false,
       "under_contract": false,
@@ -278,12 +278,14 @@
     }
   ],
   "dashboard_summary": {
-    "going_well": [],
+    "going_well": [
+      "1 MLS offer (LOI) was sent."
+    ],
     "needs_attention": [
       "5 new leads haven’t been called yet.",
       "Speed to lead is 47 min vs the ≤ 5 min goal.",
       "Called within 5 min is 0% (0 of 8) vs the 80% goal.",
-      "Contact ratio is 62.5% (5 of 8) vs the 80% goal.",
+      "Contact ratio is 75% (6 of 8) vs the 80% goal.",
       "Missed call rate is 50% (1 of 2) vs the ≤ 10% goal.",
       "…and 1 more card below goal (see below)."
     ],

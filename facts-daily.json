@@ -1,20 +1,22 @@
 {
   "period": {
     "mode": "daily",
-    "label": "Dec 14, 2026",
+    "label": "Dec 15, 2026",
     "timezone": "US/Eastern",
-    "from_ms": 1797224400000,
-    "to_ms": 1797310800000
+    "from_ms": 1797310800000,
+    "to_ms": 1797397200000
   },
-  "computed_at_ms": 1797397028434,
-  "generated_at_ms": 1797397028380,
-  "data_as_of": "Dec 15, 2026, 11:57 PM",
+  "computed_at_ms": 1797418195639,
+  "generated_at_ms": 1797418195580,
+  "data_as_of": "Dec 16, 2026, 5:49 AM",
   "data_age_hours": 0,
   "names_and_spend_unlocked": false,
   "leads": {
-    "new": 0,
+    "new": 2,
     "prev_period": 0,
-    "by_source": {},
+    "by_source": {
+      "Unknown": 2
+    },
     "not_counted": 0
   },
   "speed": {
@@ -25,11 +27,11 @@
       "value": null
     },
     "within_5_min_pct": {
-      "value": null,
+      "value": 0,
       "num": 0,
-      "den": 0
+      "den": 2
     },
-    "not_called_yet": 0,
+    "not_called_yet": 2,
     "waited_30_plus": 0,
     "after_hours_leads": 0,
     "after_hours_avg_min_from_9am": {
@@ -38,9 +40,9 @@
   },
   "contact": {
     "contact_ratio_pct": {
-      "value": null,
+      "value": 0,
       "num": 0,
-      "den": 0
+      "den": 2
     },
     "reached": 0
   },
@@ -80,23 +82,23 @@
     }
   },
   "mls_offers_lois": {
-    "sent": 1,
-    "prev_period": 0,
+    "sent": 0,
+    "prev_period": 1,
     "sent_this_period_now": {
       "countered": 0,
       "accepted": 0,
-      "rejected": 1,
+      "rejected": 0,
       "waiting": 0
     },
     "replies_this_period": {
       "countered": 0,
       "accepted": 0,
-      "rejected": 1
+      "rejected": 0
     },
     "replies_prev_period": {
       "countered": 0,
       "accepted": 0,
-      "rejected": 0
+      "rejected": 1
     },
     "waiting_now_all": 14,
     "countered_open_now": 8,
@@ -119,18 +121,58 @@
     "under_30s": 0
   },
   "money": "locked (no passphrase)",
-  "lead_list": [],
+  "lead_list": [
+    {
+      "name": null,
+      "source": "Unknown",
+      "came_in": "1:13 PM",
+      "came_in_by_call": false,
+      "after_hours": false,
+      "called_in_biz_min": null,
+      "booked_before_call": false,
+      "not_called_yet": true,
+      "dials": 0,
+      "reached": false,
+      "how_reached": null,
+      "stage": "Not Engaged | Drip Follow Up",
+      "offer_made": false,
+      "under_contract": false,
+      "closed": false,
+      "owner": "Eli Assistant"
+    },
+    {
+      "name": null,
+      "source": "Unknown",
+      "came_in": "1:27 PM",
+      "came_in_by_call": false,
+      "after_hours": false,
+      "called_in_biz_min": null,
+      "booked_before_call": false,
+      "not_called_yet": true,
+      "dials": 0,
+      "reached": false,
+      "how_reached": null,
+      "stage": "Long Term Follow Up",
+      "offer_made": false,
+      "under_contract": false,
+      "closed": false,
+      "owner": "Eli Assistant"
+    }
+  ],
   "not_counted_list": [],
   "missed_calls": [],
   "dashboard_summary": {
-    "going_well": [
-      "1 MLS offer (LOI) was sent."
-    ],
+    "going_well": [],
     "needs_attention": [
-      "No new leads came in during these dates."
+      "2 new leads haven’t been called yet.",
+      "Called within 5 min is 0% (0 of 2) vs the 80% goal.",
+      "Contact ratio is 0% (0 of 2) vs the 80% goal.",
+      "2 leads have no source tag, so they don’t show under any lead source."
     ],
     "focus": [
-      "Check lead flow: every new seller who calls in should get an opportunity in the Seller Leads pipeline."
+      "Call the 2 new leads that haven’t been called yet.",
+      "Call every new lead within 5 minutes during business hours; Ann gets a text the moment a new lead comes in.",
+      "Keep following up until each lead is reached: call, text, and call again the same day."
     ]
   },
   "warnings": []

@@ -1,60 +1,61 @@
 {
   "period": {
     "mode": "weekly",
-    "label": "Dec 8, 2026 – Dec 14, 2026",
+    "label": "Dec 9, 2026 – Dec 15, 2026",
     "timezone": "US/Eastern",
-    "from_ms": 1796706000000,
-    "to_ms": 1797310800000
+    "from_ms": 1796792400000,
+    "to_ms": 1797397200000
   },
-  "computed_at_ms": 1797397028481,
-  "generated_at_ms": 1797397028380,
-  "data_as_of": "Dec 15, 2026, 11:57 PM",
+  "computed_at_ms": 1797418195690,
+  "generated_at_ms": 1797418195580,
+  "data_as_of": "Dec 16, 2026, 5:49 AM",
   "data_age_hours": 0,
   "names_and_spend_unlocked": false,
   "leads": {
     "new": 8,
-    "prev_period": 5,
+    "prev_period": 6,
     "by_source": {
-      "Mailers": 3,
+      "Unknown": 2,
+      "Mailers": 1,
       "M Software": 5
     },
     "not_counted": 0
   },
   "speed": {
     "avg_business_min": {
-      "value": 47
+      "value": 46.5
     },
     "prev_avg_business_min": {
-      "value": 484.8
+      "value": 494.4
     },
     "within_5_min_pct": {
       "value": 0,
       "num": 0,
       "den": 8
     },
-    "not_called_yet": 5,
-    "waited_30_plus": 2,
-    "after_hours_leads": 2,
+    "not_called_yet": 6,
+    "waited_30_plus": 1,
+    "after_hours_leads": 1,
     "after_hours_avg_min_from_9am": {
       "value": null
     }
   },
   "contact": {
     "contact_ratio_pct": {
-      "value": 75,
-      "num": 6,
+      "value": 50,
+      "num": 4,
       "den": 8
     },
-    "reached": 6
+    "reached": 4
   },
   "calls": {
-    "dials": 6,
-    "connects_60s_plus": 1,
+    "dials": 5,
+    "connects_60s_plus": 0,
     "inbound_missed": 1,
     "missed_rate_pct": {
-      "value": 50,
+      "value": 100,
       "num": 1,
-      "den": 2
+      "den": 1
     },
     "returning_callers": 1
   },
@@ -74,7 +75,7 @@
     "contact_to_offer_pct": {
       "value": 0,
       "num": 0,
-      "den": 6
+      "den": 4
     },
     "offer_to_contract_pct": {
       "value": null,
@@ -84,7 +85,7 @@
   },
   "mls_offers_lois": {
     "sent": 1,
-    "prev_period": 10,
+    "prev_period": 9,
     "sent_this_period_now": {
       "countered": 0,
       "accepted": 0,
@@ -99,7 +100,7 @@
     "replies_prev_period": {
       "countered": 3,
       "accepted": 0,
-      "rejected": 9
+      "rejected": 8
     },
     "waiting_now_all": 14,
     "countered_open_now": 8,
@@ -115,50 +116,14 @@
     "under_contract": 0
   },
   "voice_ai": {
-    "calls": 1,
+    "calls": 0,
     "transferred": 0,
     "booked": 0,
     "became_lead": 0,
-    "under_30s": 1
+    "under_30s": 0
   },
   "money": "locked (no passphrase)",
   "lead_list": [
-    {
-      "name": null,
-      "source": "Mailers",
-      "came_in": "Tue 12:37 AM",
-      "came_in_by_call": false,
-      "after_hours": true,
-      "called_in_biz_min": null,
-      "booked_before_call": false,
-      "not_called_yet": true,
-      "dials": 0,
-      "reached": true,
-      "how_reached": "SMS reply",
-      "stage": "Long Term Follow Up",
-      "offer_made": false,
-      "under_contract": false,
-      "closed": false,
-      "owner": "Annemarie Lee"
-    },
-    {
-      "name": null,
-      "source": "Mailers",
-      "came_in": "Tue 1:03 PM",
-      "came_in_by_call": true,
-      "after_hours": false,
-      "called_in_biz_min": 48,
-      "booked_before_call": false,
-      "not_called_yet": false,
-      "dials": 2,
-      "reached": true,
-      "how_reached": "Answered call",
-      "stage": "Long Term Follow Up",
-      "offer_made": false,
-      "under_contract": false,
-      "closed": false,
-      "owner": "Annemarie Lee"
-    },
     {
       "name": null,
       "source": "M Software",
@@ -266,6 +231,42 @@
       "under_contract": false,
       "closed": false,
       "owner": "Annemarie Lee"
+    },
+    {
+      "name": null,
+      "source": "Unknown",
+      "came_in": "Tue 1:13 PM",
+      "came_in_by_call": false,
+      "after_hours": false,
+      "called_in_biz_min": null,
+      "booked_before_call": false,
+      "not_called_yet": true,
+      "dials": 0,
+      "reached": false,
+      "how_reached": null,
+      "stage": "Not Engaged | Drip Follow Up",
+      "offer_made": false,
+      "under_contract": false,
+      "closed": false,
+      "owner": "Eli Assistant"
+    },
+    {
+      "name": null,
+      "source": "Unknown",
+      "came_in": "Tue 1:27 PM",
+      "came_in_by_call": false,
+      "after_hours": false,
+      "called_in_biz_min": null,
+      "booked_before_call": false,
+      "not_called_yet": true,
+      "dials": 0,
+      "reached": false,
+      "how_reached": null,
+      "stage": "Long Term Follow Up",
+      "offer_made": false,
+      "under_contract": false,
+      "closed": false,
+      "owner": "Eli Assistant"
     }
   ],
   "not_counted_list": [],
@@ -282,15 +283,16 @@
       "1 MLS offer (LOI) was sent."
     ],
     "needs_attention": [
-      "5 new leads haven’t been called yet.",
+      "6 new leads haven’t been called yet.",
       "Speed to lead is 47 min vs the ≤ 5 min goal.",
       "Called within 5 min is 0% (0 of 8) vs the 80% goal.",
-      "Contact ratio is 75% (6 of 8) vs the 80% goal.",
-      "Missed call rate is 50% (1 of 2) vs the ≤ 10% goal.",
-      "…and 1 more card below goal (see below)."
+      "Contact ratio is 50% (4 of 8) vs the 80% goal.",
+      "Missed call rate is 100% (1 of 1) vs the ≤ 10% goal.",
+      "…and 1 more card below goal (see below).",
+      "2 leads have no source tag, so they don’t show under any lead source."
     ],
     "focus": [
-      "Call the 5 new leads that haven’t been called yet.",
+      "Call the 6 new leads that haven’t been called yet.",
       "Call every new lead within 5 minutes during business hours; Ann gets a text the moment a new lead comes in.",
       "Keep following up until each lead is reached: call, text, and call again the same day."
     ]

@@ -6,9 +6,9 @@
     "from_ms": 1797310800000,
     "to_ms": 1797397200000
   },
-  "computed_at_ms": 1797418195639,
-  "generated_at_ms": 1797418195580,
-  "data_as_of": "Dec 16, 2026, 5:49 AM",
+  "computed_at_ms": 1797430272043,
+  "generated_at_ms": 1797430271989,
+  "data_as_of": "Dec 16, 2026, 9:11 AM",
   "data_age_hours": 0,
   "names_and_spend_unlocked": false,
   "leads": {
@@ -82,26 +82,26 @@
     }
   },
   "mls_offers_lois": {
-    "sent": 0,
+    "sent": 6,
     "prev_period": 1,
     "sent_this_period_now": {
-      "countered": 0,
+      "countered": 1,
       "accepted": 0,
-      "rejected": 0,
-      "waiting": 0
+      "rejected": 1,
+      "waiting": 5
     },
     "replies_this_period": {
-      "countered": 0,
+      "countered": 1,
       "accepted": 0,
-      "rejected": 0
+      "rejected": 1
     },
     "replies_prev_period": {
       "countered": 0,
       "accepted": 0,
       "rejected": 1
     },
-    "waiting_now_all": 14,
-    "countered_open_now": 8,
+    "waiting_now_all": 18,
+    "countered_open_now": 9,
     "total_offered": "locked (no passphrase)",
     "list": "locked (no passphrase)",
     "replies_list": "locked (no passphrase)",
@@ -162,7 +162,9 @@
   "not_counted_list": [],
   "missed_calls": [],
   "dashboard_summary": {
-    "going_well": [],
+    "going_well": [
+      "6 MLS offers (LOIs) were sent."
+    ],
     "needs_attention": [
       "2 new leads haven’t been called yet.",
       "Called within 5 min is 0% (0 of 2) vs the 80% goal.",

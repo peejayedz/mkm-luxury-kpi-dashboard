@@ -6,9 +6,9 @@
     "from_ms": 1797483600000,
     "to_ms": 1797570000000
   },
-  "computed_at_ms": 1797590956835,
-  "generated_at_ms": 1797590956777,
-  "data_as_of": "Dec 18, 2026, 5:49 AM",
+  "computed_at_ms": 1797608527696,
+  "generated_at_ms": 1797608527627,
+  "data_as_of": "Dec 18, 2026, 10:42 AM",
   "data_age_hours": 0,
   "names_and_spend_unlocked": false,
   "leads": {
@@ -82,25 +82,25 @@
     }
   },
   "mls_offers_lois": {
-    "sent": 0,
+    "sent": 1,
     "prev_period": 0,
     "sent_this_period_now": {
       "countered": 0,
       "accepted": 0,
-      "rejected": 0,
+      "rejected": 2,
       "waiting": 0
     },
     "replies_this_period": {
       "countered": 0,
       "accepted": 0,
-      "rejected": 0
+      "rejected": 2
     },
     "replies_prev_period": {
       "countered": 0,
       "accepted": 0,
       "rejected": 0
     },
-    "waiting_now_all": 18,
+    "waiting_now_all": 17,
     "countered_open_now": 9,
     "total_offered": "locked (no passphrase)",
     "list": "locked (no passphrase)",
@@ -148,7 +148,8 @@
       "Speed to lead is 0 min, well ahead of the ≤ 5 min goal.",
       "Called within 5 min is 100% (1 of 1), well ahead of the 80% goal.",
       "Contact ratio is 100% (1 of 1), well ahead of the 80% goal.",
-      "Missed call rate is 0% (0 of 3), well ahead of the ≤ 10% goal."
+      "Missed call rate is 0% (0 of 3), well ahead of the ≤ 10% goal.",
+      "1 MLS offer (LOI) was sent."
     ],
     "needs_attention": [
       "Contact → offer is 0% (0 of 1) vs the 40% goal."

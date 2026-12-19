@@ -6,9 +6,9 @@
     "from_ms": 1797051600000,
     "to_ms": 1797656400000
   },
-  "computed_at_ms": 1797694892315,
-  "generated_at_ms": 1797694892198,
-  "data_as_of": "Dec 19, 2026, 10:41 AM",
+  "computed_at_ms": 1797706282862,
+  "generated_at_ms": 1797706282743,
+  "data_as_of": "Dec 19, 2026, 1:51 PM",
   "data_age_hours": 0,
   "names_and_spend_unlocked": false,
   "leads": {
@@ -110,7 +110,7 @@
     "counters_open": "locked (no passphrase)"
   },
   "pipeline_now": {
-    "engaged": 10,
+    "engaged": 11,
     "warm": 3,
     "offer_out_perfect_presentation": 2,
     "under_contract": 0

@@ -6,9 +6,9 @@
     "from_ms": 1797829200000,
     "to_ms": 1797915600000
   },
-  "computed_at_ms": 1797936600708,
-  "generated_at_ms": 1797936600631,
-  "data_as_of": "Dec 22, 2026, 5:50 AM",
+  "computed_at_ms": 1797955874913,
+  "generated_at_ms": 1797955874856,
+  "data_as_of": "Dec 22, 2026, 11:11 AM",
   "data_age_hours": 0,
   "names_and_spend_unlocked": false,
   "leads": {
@@ -87,13 +87,13 @@
     "sent_this_period_now": {
       "countered": 0,
       "accepted": 0,
-      "rejected": 0,
+      "rejected": 1,
       "waiting": 0
     },
     "replies_this_period": {
       "countered": 0,
       "accepted": 0,
-      "rejected": 0
+      "rejected": 1
     },
     "replies_prev_period": {
       "countered": 0,
@@ -101,7 +101,7 @@
       "rejected": 0
     },
     "waiting_now_all": 17,
-    "countered_open_now": 9,
+    "countered_open_now": 8,
     "total_offered": "locked (no passphrase)",
     "list": "locked (no passphrase)",
     "replies_list": "locked (no passphrase)",

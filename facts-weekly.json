@@ -1,23 +1,22 @@
 {
   "period": {
     "mode": "weekly",
-    "label": "Dec 15, 2026 – Dec 21, 2026",
+    "label": "Dec 16, 2026 – Dec 22, 2026",
     "timezone": "US/Eastern",
-    "from_ms": 1797310800000,
-    "to_ms": 1797915600000
+    "from_ms": 1797397200000,
+    "to_ms": 1798002000000
   },
-  "computed_at_ms": 1797990364791,
-  "generated_at_ms": 1797990364657,
-  "data_as_of": "Dec 22, 2026, 8:46 PM",
+  "computed_at_ms": 1798012428281,
+  "generated_at_ms": 1798012428135,
+  "data_as_of": "Dec 23, 2026, 2:53 AM",
   "data_age_hours": 0,
   "names_and_spend_unlocked": false,
   "leads": {
-    "new": 9,
+    "new": 7,
     "prev_period": 8,
     "by_source": {
       "Mailers": 4,
-      "M Software": 3,
-      "Unknown": 2
+      "M Software": 3
     },
     "not_counted": 0
   },
@@ -26,14 +25,14 @@
       "value": 219.7
     },
     "prev_avg_business_min": {
-      "value": 47
+      "value": 46.5
     },
     "within_5_min_pct": {
-      "value": 33.3,
+      "value": 42.9,
       "num": 3,
-      "den": 9
+      "den": 7
     },
-    "not_called_yet": 3,
+    "not_called_yet": 1,
     "waited_30_plus": 2,
     "after_hours_leads": 1,
     "after_hours_avg_min_from_9am": {
@@ -42,9 +41,9 @@
   },
   "contact": {
     "contact_ratio_pct": {
-      "value": 55.6,
+      "value": 71.4,
       "num": 5,
-      "den": 9
+      "den": 7
     },
     "reached": 5
   },
@@ -84,23 +83,23 @@
     }
   },
   "mls_offers_lois": {
-    "sent": 7,
-    "prev_period": 1,
+    "sent": 1,
+    "prev_period": 7,
     "sent_this_period_now": {
-      "countered": 1,
-      "accepted": 0,
-      "rejected": 4,
-      "waiting": 4
-    },
-    "replies_this_period": {
-      "countered": 1,
-      "accepted": 0,
-      "rejected": 4
-    },
-    "replies_prev_period": {
       "countered": 0,
       "accepted": 0,
-      "rejected": 2
+      "rejected": 3,
+      "waiting": 0
+    },
+    "replies_this_period": {
+      "countered": 0,
+      "accepted": 0,
+      "rejected": 3
+    },
+    "replies_prev_period": {
+      "countered": 1,
+      "accepted": 0,
+      "rejected": 3
     },
     "waiting_now_all": 17,
     "countered_open_now": 8,
@@ -124,42 +123,6 @@
   },
   "money": "locked (no passphrase)",
   "lead_list": [
-    {
-      "name": null,
-      "source": "Unknown",
-      "came_in": "Tue 1:13 PM",
-      "came_in_by_call": false,
-      "after_hours": false,
-      "called_in_biz_min": null,
-      "booked_before_call": false,
-      "not_called_yet": true,
-      "dials": 0,
-      "reached": false,
-      "how_reached": null,
-      "stage": "Not Engaged | Drip Follow Up",
-      "offer_made": false,
-      "under_contract": false,
-      "closed": false,
-      "owner": "Eli Assistant"
-    },
-    {
-      "name": null,
-      "source": "Unknown",
-      "came_in": "Tue 1:27 PM",
-      "came_in_by_call": false,
-      "after_hours": false,
-      "called_in_biz_min": null,
-      "booked_before_call": false,
-      "not_called_yet": true,
-      "dials": 0,
-      "reached": false,
-      "how_reached": null,
-      "stage": "Long Term Follow Up",
-      "offer_made": false,
-      "under_contract": false,
-      "closed": false,
-      "owner": "Eli Assistant"
-    },
     {
       "name": null,
       "source": "M Software",
@@ -299,19 +262,18 @@
   "dashboard_summary": {
     "going_well": [
       "After-hours speed to lead is 0 min, well ahead of the ≤ 5 min goal.",
-      "7 MLS offers (LOIs) were sent."
+      "1 MLS offer (LOI) was sent."
     ],
     "needs_attention": [
-      "3 new leads haven’t been called yet.",
+      "1 new lead hasn’t been called yet.",
       "Speed to lead is 3.7 hr vs the ≤ 5 min goal.",
-      "Called within 5 min is 33.3% (3 of 9) vs the 80% goal.",
-      "Contact ratio is 55.6% (5 of 9) vs the 80% goal.",
+      "Called within 5 min is 42.9% (3 of 7) vs the 80% goal.",
+      "Contact ratio is 71.4% (5 of 7) vs the 80% goal.",
       "Missed call rate is 16.7% (1 of 6) vs the ≤ 10% goal.",
-      "…and 1 more card below goal (see below).",
-      "2 leads have no source tag, so they don’t show under any lead source."
+      "…and 1 more card below goal (see below)."
     ],
     "focus": [
-      "Call the 3 new leads that haven’t been called yet.",
+      "Call the new lead that hasn’t been called yet.",
       "Call every new lead within 5 minutes during business hours; Ann gets a text the moment a new lead comes in.",
       "Keep following up until each lead is reached: call, text, and call again the same day."
     ]

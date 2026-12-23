@@ -6,9 +6,9 @@
     "from_ms": 1797397200000,
     "to_ms": 1798002000000
   },
-  "computed_at_ms": 1798022978063,
-  "generated_at_ms": 1798022977958,
-  "data_as_of": "Dec 23, 2026, 5:49 AM",
+  "computed_at_ms": 1798040506586,
+  "generated_at_ms": 1798040506471,
+  "data_as_of": "Dec 23, 2026, 10:41 AM",
   "data_age_hours": 0,
   "names_and_spend_unlocked": false,
   "leads": {
@@ -83,25 +83,25 @@
     }
   },
   "mls_offers_lois": {
-    "sent": 1,
+    "sent": 7,
     "prev_period": 7,
     "sent_this_period_now": {
       "countered": 0,
       "accepted": 0,
-      "rejected": 3,
-      "waiting": 0
+      "rejected": 7,
+      "waiting": 2
     },
     "replies_this_period": {
       "countered": 0,
       "accepted": 0,
-      "rejected": 3
+      "rejected": 7
     },
     "replies_prev_period": {
       "countered": 1,
       "accepted": 0,
       "rejected": 3
     },
-    "waiting_now_all": 17,
+    "waiting_now_all": 19,
     "countered_open_now": 8,
     "total_offered": "locked (no passphrase)",
     "list": "locked (no passphrase)",
@@ -262,7 +262,7 @@
   "dashboard_summary": {
     "going_well": [
       "After-hours speed to lead is 0 min, well ahead of the ≤ 5 min goal.",
-      "1 MLS offer (LOI) was sent."
+      "7 MLS offers (LOIs) were sent."
     ],
     "needs_attention": [
       "1 new lead hasn’t been called yet.",

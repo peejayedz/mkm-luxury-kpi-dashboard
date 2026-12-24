@@ -6,9 +6,9 @@
     "from_ms": 1798002000000,
     "to_ms": 1798088400000
   },
-  "computed_at_ms": 1798097502471,
-  "generated_at_ms": 1798097502142,
-  "data_as_of": "Dec 24, 2026, 2:31 AM",
+  "computed_at_ms": 1798113693437,
+  "generated_at_ms": 1798113693362,
+  "data_as_of": "Dec 24, 2026, 7:01 AM",
   "data_age_hours": 0,
   "names_and_spend_unlocked": false,
   "leads": {
@@ -81,16 +81,16 @@
   },
   "mls_offers_lois": {
     "sent": 0,
-    "prev_period": 6,
+    "prev_period": 7,
     "sent_this_period_now": {
       "countered": 0,
-      "accepted": 0,
+      "accepted": 1,
       "rejected": 0,
       "waiting": 0
     },
     "replies_this_period": {
       "countered": 0,
-      "accepted": 0,
+      "accepted": 1,
       "rejected": 0
     },
     "replies_prev_period": {

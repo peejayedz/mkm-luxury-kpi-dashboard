@@ -1,39 +1,38 @@
 {
   "period": {
     "mode": "weekly",
-    "label": "Dec 16, 2026 – Dec 22, 2026",
+    "label": "Dec 17, 2026 – Dec 23, 2026",
     "timezone": "US/Eastern",
-    "from_ms": 1797397200000,
-    "to_ms": 1798002000000
+    "from_ms": 1797483600000,
+    "to_ms": 1798088400000
   },
-  "computed_at_ms": 1798075204597,
-  "generated_at_ms": 1798075204451,
-  "data_as_of": "Dec 23, 2026, 8:20 PM",
+  "computed_at_ms": 1798097502590,
+  "generated_at_ms": 1798097502142,
+  "data_as_of": "Dec 24, 2026, 2:31 AM",
   "data_age_hours": 0,
   "names_and_spend_unlocked": false,
   "leads": {
-    "new": 7,
-    "prev_period": 8,
+    "new": 3,
+    "prev_period": 7,
     "by_source": {
-      "Mailers": 4,
-      "M Software": 3
+      "Mailers": 3
     },
     "not_counted": 0
   },
   "speed": {
     "avg_business_min": {
-      "value": 219.7
+      "value": 0
     },
     "prev_avg_business_min": {
-      "value": 46.5
+      "value": 329.5
     },
     "within_5_min_pct": {
-      "value": 42.9,
-      "num": 3,
-      "den": 7
+      "value": 66.7,
+      "num": 2,
+      "den": 3
     },
     "not_called_yet": 1,
-    "waited_30_plus": 2,
+    "waited_30_plus": 0,
     "after_hours_leads": 1,
     "after_hours_avg_min_from_9am": {
       "value": 0
@@ -41,20 +40,20 @@
   },
   "contact": {
     "contact_ratio_pct": {
-      "value": 71.4,
-      "num": 5,
-      "den": 7
+      "value": 100,
+      "num": 3,
+      "den": 3
     },
-    "reached": 5
+    "reached": 3
   },
   "calls": {
-    "dials": 3,
-    "connects_60s_plus": 2,
+    "dials": 1,
+    "connects_60s_plus": 1,
     "inbound_missed": 1,
     "missed_rate_pct": {
-      "value": 16.7,
+      "value": 20,
       "num": 1,
-      "den": 6
+      "den": 5
     },
     "returning_callers": 1
   },
@@ -70,11 +69,11 @@
     "offers": 0,
     "contracts": 0,
     "closed": 0,
-    "dead": 2,
+    "dead": 0,
     "contact_to_offer_pct": {
       "value": 0,
       "num": 0,
-      "den": 5
+      "den": 3
     },
     "offer_to_contract_pct": {
       "value": null,
@@ -99,7 +98,7 @@
     "replies_prev_period": {
       "countered": 1,
       "accepted": 0,
-      "rejected": 3
+      "rejected": 2
     },
     "waiting_now_all": 19,
     "countered_open_now": 8,
@@ -123,78 +122,6 @@
   },
   "money": "locked (no passphrase)",
   "lead_list": [
-    {
-      "name": null,
-      "source": "M Software",
-      "came_in": "Wed 2:31 PM",
-      "came_in_by_call": false,
-      "after_hours": false,
-      "called_in_biz_min": 70,
-      "booked_before_call": false,
-      "not_called_yet": false,
-      "dials": 1,
-      "reached": false,
-      "how_reached": null,
-      "stage": "Dead | Lost | Undesirable Leads",
-      "offer_made": false,
-      "under_contract": false,
-      "closed": false,
-      "owner": "Annemarie Lee"
-    },
-    {
-      "name": null,
-      "source": "M Software",
-      "came_in": "Wed 3:37 PM",
-      "came_in_by_call": false,
-      "after_hours": false,
-      "called_in_biz_min": 23,
-      "booked_before_call": false,
-      "not_called_yet": false,
-      "dials": 1,
-      "reached": true,
-      "how_reached": "Answered call",
-      "stage": "Not Engaged",
-      "offer_made": false,
-      "under_contract": false,
-      "closed": false,
-      "owner": "Annemarie Lee"
-    },
-    {
-      "name": null,
-      "source": "M Software",
-      "came_in": "Wed 3:51 PM",
-      "came_in_by_call": false,
-      "after_hours": false,
-      "called_in_biz_min": 1225,
-      "booked_before_call": false,
-      "not_called_yet": false,
-      "dials": 1,
-      "reached": false,
-      "how_reached": null,
-      "stage": "Not Engaged",
-      "offer_made": false,
-      "under_contract": false,
-      "closed": false,
-      "owner": "Annemarie Lee"
-    },
-    {
-      "name": null,
-      "source": "Mailers",
-      "came_in": "Wed 5:07 PM",
-      "came_in_by_call": true,
-      "after_hours": false,
-      "called_in_biz_min": 0,
-      "booked_before_call": false,
-      "not_called_yet": false,
-      "dials": 1,
-      "reached": true,
-      "how_reached": "Inbound call",
-      "stage": "Dead | Lost | Undesirable Leads",
-      "offer_made": false,
-      "under_contract": false,
-      "closed": false,
-      "owner": "Annemarie Lee"
-    },
     {
       "name": null,
       "source": "Mailers",
@@ -261,21 +188,21 @@
   ],
   "dashboard_summary": {
     "going_well": [
+      "Speed to lead is 0 min, well ahead of the ≤ 5 min goal.",
+      "Contact ratio is 100% (3 of 3), well ahead of the 80% goal.",
       "After-hours speed to lead is 0 min, well ahead of the ≤ 5 min goal.",
       "7 MLS offers (LOIs) were sent."
     ],
     "needs_attention": [
       "1 new lead hasn’t been called yet.",
-      "Speed to lead is 3.7 hr vs the ≤ 5 min goal.",
-      "Called within 5 min is 42.9% (3 of 7) vs the 80% goal.",
-      "Contact ratio is 71.4% (5 of 7) vs the 80% goal.",
-      "Missed call rate is 16.7% (1 of 6) vs the ≤ 10% goal.",
-      "…and 1 more card below goal (see below)."
+      "Called within 5 min is 66.7% (2 of 3) vs the 80% goal.",
+      "Missed call rate is 20% (1 of 5) vs the ≤ 10% goal.",
+      "Contact → offer is 0% (0 of 3) vs the 40% goal. This is the biggest drop-off in the funnel."
     ],
     "focus": [
       "Call the new lead that hasn’t been called yet.",
       "Call every new lead within 5 minutes during business hours; Ann gets a text the moment a new lead comes in.",
-      "Keep following up until each lead is reached: call, text, and call again the same day."
+      "Answer or return every inbound call fast; a missed call is a lost seller."
     ]
   },
   "warnings": []

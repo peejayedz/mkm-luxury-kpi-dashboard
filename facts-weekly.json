@@ -1,21 +1,21 @@
 {
   "period": {
     "mode": "weekly",
-    "label": "Dec 17, 2026 – Dec 23, 2026",
+    "label": "Dec 18, 2026 – Dec 24, 2026",
     "timezone": "US/Eastern",
-    "from_ms": 1797483600000,
-    "to_ms": 1798088400000
+    "from_ms": 1797570000000,
+    "to_ms": 1798174800000
   },
-  "computed_at_ms": 1798159637739,
-  "generated_at_ms": 1798159637596,
-  "data_as_of": "Dec 24, 2026, 7:47 PM",
+  "computed_at_ms": 1798182238346,
+  "generated_at_ms": 1798182238242,
+  "data_as_of": "Dec 25, 2026, 2:03 AM",
   "data_age_hours": 0,
   "names_and_spend_unlocked": false,
   "leads": {
-    "new": 3,
-    "prev_period": 7,
+    "new": 2,
+    "prev_period": 8,
     "by_source": {
-      "Mailers": 3
+      "Mailers": 2
     },
     "not_counted": 0
   },
@@ -24,12 +24,12 @@
       "value": 0
     },
     "prev_avg_business_min": {
-      "value": 329.5
+      "value": 263.6
     },
     "within_5_min_pct": {
-      "value": 66.7,
-      "num": 2,
-      "den": 3
+      "value": 50,
+      "num": 1,
+      "den": 2
     },
     "not_called_yet": 1,
     "waited_30_plus": 0,
@@ -41,21 +41,21 @@
   "contact": {
     "contact_ratio_pct": {
       "value": 100,
-      "num": 3,
-      "den": 3
+      "num": 2,
+      "den": 2
     },
-    "reached": 3
+    "reached": 2
   },
   "calls": {
-    "dials": 1,
-    "connects_60s_plus": 1,
+    "dials": 0,
+    "connects_60s_plus": 0,
     "inbound_missed": 1,
     "missed_rate_pct": {
-      "value": 20,
+      "value": 50,
       "num": 1,
-      "den": 5
+      "den": 2
     },
-    "returning_callers": 1
+    "returning_callers": 0
   },
   "appointments": {
     "booked": 0,
@@ -73,7 +73,7 @@
     "contact_to_offer_pct": {
       "value": 0,
       "num": 0,
-      "den": 3
+      "den": 2
     },
     "offer_to_contract_pct": {
       "value": null,
@@ -82,23 +82,23 @@
     }
   },
   "mls_offers_lois": {
-    "sent": 8,
-    "prev_period": 7,
+    "sent": 7,
+    "prev_period": 8,
     "sent_this_period_now": {
       "countered": 0,
       "accepted": 1,
-      "rejected": 7,
+      "rejected": 5,
       "waiting": 2
     },
     "replies_this_period": {
       "countered": 0,
       "accepted": 1,
-      "rejected": 7
+      "rejected": 5
     },
     "replies_prev_period": {
       "countered": 1,
       "accepted": 0,
-      "rejected": 2
+      "rejected": 4
     },
     "waiting_now_all": 19,
     "countered_open_now": 8,
@@ -122,24 +122,6 @@
   },
   "money": "locked (no passphrase)",
   "lead_list": [
-    {
-      "name": null,
-      "source": "Mailers",
-      "came_in": "Thu 3:26 PM",
-      "came_in_by_call": true,
-      "after_hours": false,
-      "called_in_biz_min": 0,
-      "booked_before_call": false,
-      "not_called_yet": false,
-      "dials": 0,
-      "reached": true,
-      "how_reached": "Inbound call",
-      "stage": "Engaged",
-      "offer_made": false,
-      "under_contract": false,
-      "closed": false,
-      "owner": "Annemarie Lee"
-    },
     {
       "name": null,
       "source": "Mailers",
@@ -189,15 +171,15 @@
   "dashboard_summary": {
     "going_well": [
       "Speed to lead is 0 min, well ahead of the ≤ 5 min goal.",
-      "Contact ratio is 100% (3 of 3), well ahead of the 80% goal.",
+      "Contact ratio is 100% (2 of 2), well ahead of the 80% goal.",
       "After-hours speed to lead is 0 min, well ahead of the ≤ 5 min goal.",
-      "8 MLS offers (LOIs) were sent."
+      "7 MLS offers (LOIs) were sent."
     ],
     "needs_attention": [
       "1 new lead hasn’t been called yet.",
-      "Called within 5 min is 66.7% (2 of 3) vs the 80% goal.",
-      "Missed call rate is 20% (1 of 5) vs the ≤ 10% goal.",
-      "Contact → offer is 0% (0 of 3) vs the 40% goal. This is the biggest drop-off in the funnel."
+      "Called within 5 min is 50% (1 of 2) vs the 80% goal.",
+      "Missed call rate is 50% (1 of 2) vs the ≤ 10% goal.",
+      "Contact → offer is 0% (0 of 2) vs the 40% goal. This is the biggest drop-off in the funnel."
     ],
     "focus": [
       "Call the new lead that hasn’t been called yet.",

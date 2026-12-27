@@ -6,9 +6,9 @@
     "from_ms": 1797742800000,
     "to_ms": 1798347600000
   },
-  "computed_at_ms": 1798357674823,
-  "generated_at_ms": 1798357674702,
-  "data_as_of": "Dec 27, 2026, 2:47 AM",
+  "computed_at_ms": 1798372894683,
+  "generated_at_ms": 1798372894561,
+  "data_as_of": "Dec 27, 2026, 7:01 AM",
   "data_age_hours": 0,
   "names_and_spend_unlocked": false,
   "leads": {
@@ -82,18 +82,18 @@
     }
   },
   "mls_offers_lois": {
-    "sent": 7,
+    "sent": 8,
     "prev_period": 8,
     "sent_this_period_now": {
       "countered": 0,
       "accepted": 1,
-      "rejected": 5,
+      "rejected": 6,
       "waiting": 2
     },
     "replies_this_period": {
       "countered": 0,
       "accepted": 1,
-      "rejected": 5
+      "rejected": 6
     },
     "replies_prev_period": {
       "countered": 1,
@@ -153,7 +153,7 @@
   "dashboard_summary": {
     "going_well": [
       "Contact ratio is 100% (1 of 1), well ahead of the 80% goal.",
-      "7 MLS offers (LOIs) were sent."
+      "8 MLS offers (LOIs) were sent."
     ],
     "needs_attention": [
       "1 new lead hasn’t been called yet.",

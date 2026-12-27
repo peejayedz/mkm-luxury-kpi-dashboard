@@ -1,59 +1,59 @@
 {
   "period": {
     "mode": "weekly",
-    "label": "Dec 19, 2026 – Dec 25, 2026",
+    "label": "Dec 20, 2026 – Dec 26, 2026",
     "timezone": "US/Eastern",
-    "from_ms": 1797656400000,
-    "to_ms": 1798261200000
+    "from_ms": 1797742800000,
+    "to_ms": 1798347600000
   },
-  "computed_at_ms": 1798335803018,
-  "generated_at_ms": 1798335802875,
-  "data_as_of": "Dec 26, 2026, 8:43 PM",
+  "computed_at_ms": 1798357674823,
+  "generated_at_ms": 1798357674702,
+  "data_as_of": "Dec 27, 2026, 2:47 AM",
   "data_age_hours": 0,
   "names_and_spend_unlocked": false,
   "leads": {
-    "new": 2,
-    "prev_period": 7,
+    "new": 1,
+    "prev_period": 8,
     "by_source": {
-      "Mailers": 2
+      "Mailers": 1
     },
     "not_counted": 0
   },
   "speed": {
     "avg_business_min": {
-      "value": 0
+      "value": null
     },
     "prev_avg_business_min": {
-      "value": 263.6
+      "value": 219.7
     },
     "within_5_min_pct": {
-      "value": 50,
-      "num": 1,
-      "den": 2
+      "value": 0,
+      "num": 0,
+      "den": 1
     },
     "not_called_yet": 1,
     "waited_30_plus": 0,
-    "after_hours_leads": 1,
+    "after_hours_leads": 0,
     "after_hours_avg_min_from_9am": {
-      "value": 0
+      "value": null
     }
   },
   "contact": {
     "contact_ratio_pct": {
       "value": 100,
-      "num": 2,
-      "den": 2
+      "num": 1,
+      "den": 1
     },
-    "reached": 2
+    "reached": 1
   },
   "calls": {
     "dials": 0,
     "connects_60s_plus": 0,
     "inbound_missed": 1,
     "missed_rate_pct": {
-      "value": 50,
+      "value": 100,
       "num": 1,
-      "den": 2
+      "den": 1
     },
     "returning_callers": 0
   },
@@ -73,7 +73,7 @@
     "contact_to_offer_pct": {
       "value": 0,
       "num": 0,
-      "den": 2
+      "den": 1
     },
     "offer_to_contract_pct": {
       "value": null,
@@ -125,24 +125,6 @@
     {
       "name": null,
       "source": "Mailers",
-      "came_in": "Sat 11:09 AM",
-      "came_in_by_call": true,
-      "after_hours": true,
-      "called_in_biz_min": 0,
-      "booked_before_call": false,
-      "not_called_yet": false,
-      "dials": 0,
-      "reached": true,
-      "how_reached": "Inbound call",
-      "stage": "Engaged",
-      "offer_made": false,
-      "under_contract": false,
-      "closed": false,
-      "owner": "Annemarie Lee"
-    },
-    {
-      "name": null,
-      "source": "Mailers",
       "came_in": "Mon 5:40 PM",
       "came_in_by_call": true,
       "after_hours": false,
@@ -170,16 +152,14 @@
   ],
   "dashboard_summary": {
     "going_well": [
-      "Speed to lead is 0 min, well ahead of the ≤ 5 min goal.",
-      "Contact ratio is 100% (2 of 2), well ahead of the 80% goal.",
-      "After-hours speed to lead is 0 min, well ahead of the ≤ 5 min goal.",
+      "Contact ratio is 100% (1 of 1), well ahead of the 80% goal.",
       "7 MLS offers (LOIs) were sent."
     ],
     "needs_attention": [
       "1 new lead hasn’t been called yet.",
-      "Called within 5 min is 50% (1 of 2) vs the 80% goal.",
-      "Missed call rate is 50% (1 of 2) vs the ≤ 10% goal.",
-      "Contact → offer is 0% (0 of 2) vs the 40% goal. This is the biggest drop-off in the funnel."
+      "Called within 5 min is 0% (0 of 1) vs the 80% goal.",
+      "Missed call rate is 100% (1 of 1) vs the ≤ 10% goal.",
+      "Contact → offer is 0% (0 of 1) vs the 40% goal."
     ],
     "focus": [
       "Call the new lead that hasn’t been called yet.",

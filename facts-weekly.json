@@ -1,19 +1,19 @@
 {
   "period": {
     "mode": "weekly",
-    "label": "Dec 22, 2026 – Dec 28, 2026",
+    "label": "Dec 23, 2026 – Dec 29, 2026",
     "timezone": "US/Eastern",
-    "from_ms": 1797915600000,
-    "to_ms": 1798520400000
+    "from_ms": 1798002000000,
+    "to_ms": 1798606800000
   },
-  "computed_at_ms": 1798593890634,
-  "generated_at_ms": 1798593890512,
-  "data_as_of": "Dec 29, 2026, 8:24 PM",
+  "computed_at_ms": 1798617964609,
+  "generated_at_ms": 1798617964468,
+  "data_as_of": "Dec 30, 2026, 3:06 AM",
   "data_age_hours": 0,
   "names_and_spend_unlocked": false,
   "leads": {
     "new": 0,
-    "prev_period": 9,
+    "prev_period": 7,
     "by_source": {},
     "not_counted": 0
   },
@@ -80,23 +80,23 @@
     }
   },
   "mls_offers_lois": {
-    "sent": 11,
-    "prev_period": 7,
+    "sent": 4,
+    "prev_period": 8,
     "sent_this_period_now": {
       "countered": 0,
       "accepted": 0,
-      "rejected": 8,
-      "waiting": 3
+      "rejected": 9,
+      "waiting": 2
     },
     "replies_this_period": {
       "countered": 0,
       "accepted": 0,
-      "rejected": 8
+      "rejected": 9
     },
     "replies_prev_period": {
-      "countered": 1,
+      "countered": 0,
       "accepted": 0,
-      "rejected": 4
+      "rejected": 7
     },
     "waiting_now_all": 20,
     "countered_open_now": 3,
@@ -124,7 +124,7 @@
   "missed_calls": [],
   "dashboard_summary": {
     "going_well": [
-      "11 MLS offers (LOIs) were sent."
+      "4 MLS offers (LOIs) were sent."
     ],
     "needs_attention": [
       "No new leads came in during these dates."

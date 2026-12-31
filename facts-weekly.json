@@ -6,9 +6,9 @@
     "from_ms": 1798088400000,
     "to_ms": 1798693200000
   },
-  "computed_at_ms": 1798710035135,
-  "generated_at_ms": 1798710035016,
-  "data_as_of": "Dec 31, 2026, 4:40 AM",
+  "computed_at_ms": 1798718481414,
+  "generated_at_ms": 1798718481298,
+  "data_as_of": "Dec 31, 2026, 7:01 AM",
   "data_age_hours": 0,
   "names_and_spend_unlocked": false,
   "leads": {
@@ -80,16 +80,16 @@
     }
   },
   "mls_offers_lois": {
-    "sent": 4,
+    "sent": 7,
     "prev_period": 8,
     "sent_this_period_now": {
-      "countered": 0,
+      "countered": 1,
       "accepted": 0,
       "rejected": 8,
-      "waiting": 2
+      "waiting": 4
     },
     "replies_this_period": {
-      "countered": 0,
+      "countered": 1,
       "accepted": 0,
       "rejected": 8
     },
@@ -98,8 +98,8 @@
       "accepted": 0,
       "rejected": 8
     },
-    "waiting_now_all": 20,
-    "countered_open_now": 3,
+    "waiting_now_all": 22,
+    "countered_open_now": 4,
     "total_offered": "locked (no passphrase)",
     "list": "locked (no passphrase)",
     "replies_list": "locked (no passphrase)",
@@ -124,7 +124,7 @@
   "missed_calls": [],
   "dashboard_summary": {
     "going_well": [
-      "4 MLS offers (LOIs) were sent."
+      "7 MLS offers (LOIs) were sent."
     ],
     "needs_attention": [
       "No new leads came in during these dates."

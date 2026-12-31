@@ -1,19 +1,19 @@
 {
   "period": {
     "mode": "weekly",
-    "label": "Dec 23, 2026 – Dec 29, 2026",
+    "label": "Dec 24, 2026 – Dec 30, 2026",
     "timezone": "US/Eastern",
-    "from_ms": 1798002000000,
-    "to_ms": 1798606800000
+    "from_ms": 1798088400000,
+    "to_ms": 1798693200000
   },
-  "computed_at_ms": 1798683940125,
-  "generated_at_ms": 1798683940008,
-  "data_as_of": "Dec 30, 2026, 9:25 PM",
+  "computed_at_ms": 1798710035135,
+  "generated_at_ms": 1798710035016,
+  "data_as_of": "Dec 31, 2026, 4:40 AM",
   "data_age_hours": 0,
   "names_and_spend_unlocked": false,
   "leads": {
     "new": 0,
-    "prev_period": 7,
+    "prev_period": 3,
     "by_source": {},
     "not_counted": 0
   },
@@ -22,7 +22,7 @@
       "value": null
     },
     "prev_avg_business_min": {
-      "value": 219.7
+      "value": 0
     },
     "within_5_min_pct": {
       "value": null,
@@ -85,18 +85,18 @@
     "sent_this_period_now": {
       "countered": 0,
       "accepted": 0,
-      "rejected": 9,
+      "rejected": 8,
       "waiting": 2
     },
     "replies_this_period": {
       "countered": 0,
       "accepted": 0,
-      "rejected": 9
+      "rejected": 8
     },
     "replies_prev_period": {
       "countered": 0,
       "accepted": 0,
-      "rejected": 7
+      "rejected": 8
     },
     "waiting_now_all": 20,
     "countered_open_now": 3,

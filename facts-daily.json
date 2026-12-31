@@ -1,14 +1,14 @@
 {
   "period": {
     "mode": "daily",
-    "label": "Dec 29, 2026",
+    "label": "Dec 30, 2026",
     "timezone": "US/Eastern",
-    "from_ms": 1798520400000,
-    "to_ms": 1798606800000
+    "from_ms": 1798606800000,
+    "to_ms": 1798693200000
   },
-  "computed_at_ms": 1798683940072,
-  "generated_at_ms": 1798683940008,
-  "data_as_of": "Dec 30, 2026, 9:25 PM",
+  "computed_at_ms": 1798710035080,
+  "generated_at_ms": 1798710035016,
+  "data_as_of": "Dec 31, 2026, 4:40 AM",
   "data_age_hours": 0,
   "names_and_spend_unlocked": false,
   "leads": {
@@ -81,22 +81,22 @@
   },
   "mls_offers_lois": {
     "sent": 0,
-    "prev_period": 2,
+    "prev_period": 0,
     "sent_this_period_now": {
       "countered": 0,
       "accepted": 0,
-      "rejected": 5,
+      "rejected": 0,
       "waiting": 0
     },
     "replies_this_period": {
       "countered": 0,
       "accepted": 0,
-      "rejected": 5
+      "rejected": 0
     },
     "replies_prev_period": {
       "countered": 0,
       "accepted": 0,
-      "rejected": 1
+      "rejected": 5
     },
     "waiting_now_all": 20,
     "countered_open_now": 3,

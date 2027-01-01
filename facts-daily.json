@@ -1,20 +1,22 @@
 {
   "period": {
     "mode": "daily",
-    "label": "Dec 30, 2026",
+    "label": "Dec 31, 2026",
     "timezone": "US/Eastern",
-    "from_ms": 1798606800000,
-    "to_ms": 1798693200000
+    "from_ms": 1798693200000,
+    "to_ms": 1798779600000
   },
-  "computed_at_ms": 1798774984945,
-  "generated_at_ms": 1798774984871,
-  "data_as_of": "Dec 31, 2026, 10:43 PM",
+  "computed_at_ms": 1798804333551,
+  "generated_at_ms": 1798804333478,
+  "data_as_of": "Jan 1, 2027, 6:52 AM",
   "data_age_hours": 0,
   "names_and_spend_unlocked": false,
   "leads": {
-    "new": 0,
+    "new": 1,
     "prev_period": 0,
-    "by_source": {},
+    "by_source": {
+      "Mailers": 1
+    },
     "not_counted": 0
   },
   "speed": {
@@ -25,11 +27,11 @@
       "value": null
     },
     "within_5_min_pct": {
-      "value": null,
+      "value": 0,
       "num": 0,
-      "den": 0
+      "den": 1
     },
-    "not_called_yet": 0,
+    "not_called_yet": 1,
     "waited_30_plus": 0,
     "after_hours_leads": 0,
     "after_hours_avg_min_from_9am": {
@@ -38,11 +40,11 @@
   },
   "contact": {
     "contact_ratio_pct": {
-      "value": null,
-      "num": 0,
-      "den": 0
+      "value": 100,
+      "num": 1,
+      "den": 1
     },
-    "reached": 0
+    "reached": 1
   },
   "calls": {
     "dials": 0,
@@ -69,9 +71,9 @@
     "closed": 0,
     "dead": 0,
     "contact_to_offer_pct": {
-      "value": null,
+      "value": 0,
       "num": 0,
-      "den": 0
+      "den": 1
     },
     "offer_to_contract_pct": {
       "value": null,
@@ -80,26 +82,26 @@
     }
   },
   "mls_offers_lois": {
-    "sent": 2,
-    "prev_period": 1,
+    "sent": 0,
+    "prev_period": 2,
     "sent_this_period_now": {
-      "countered": 1,
-      "accepted": 0,
-      "rejected": 0,
-      "waiting": 2
+      "countered": 0,
+      "accepted": 1,
+      "rejected": 1,
+      "waiting": 0
     },
     "replies_this_period": {
-      "countered": 1,
-      "accepted": 0,
-      "rejected": 0
+      "countered": 0,
+      "accepted": 1,
+      "rejected": 1
     },
     "replies_prev_period": {
       "countered": 0,
       "accepted": 0,
-      "rejected": 5
+      "rejected": 0
     },
-    "waiting_now_all": 22,
-    "countered_open_now": 4,
+    "waiting_now_all": 21,
+    "countered_open_now": 3,
     "total_offered": "locked (no passphrase)",
     "list": "locked (no passphrase)",
     "replies_list": "locked (no passphrase)",
@@ -119,19 +121,44 @@
     "under_30s": 0
   },
   "money": "locked (no passphrase)",
-  "lead_list": [],
+  "lead_list": [
+    {
+      "name": null,
+      "source": "Mailers",
+      "came_in": "5:04 PM",
+      "came_in_by_call": false,
+      "after_hours": false,
+      "called_in_biz_min": null,
+      "booked_before_call": false,
+      "not_called_yet": true,
+      "dials": 0,
+      "reached": true,
+      "how_reached": "SMS reply",
+      "stage": "Not Engaged",
+      "offer_made": false,
+      "under_contract": false,
+      "closed": false,
+      "owner": "Annemarie Lee"
+    }
+  ],
   "not_counted_list": [],
   "missed_calls": [],
   "dashboard_summary": {
     "going_well": [
-      "2 MLS offers (LOIs) were sent."
+      "Contact ratio is 100% (1 of 1), well ahead of the 80% goal."
     ],
     "needs_attention": [
-      "No new leads came in during these dates."
+      "1 new lead hasn’t been called yet.",
+      "Called within 5 min is 0% (0 of 1) vs the 80% goal.",
+      "Contact → offer is 0% (0 of 1) vs the 40% goal."
     ],
     "focus": [
-      "Check lead flow: every new seller who calls in should get an opportunity in the Seller Leads pipeline."
+      "Call the new lead that hasn’t been called yet.",
+      "Call every new lead within 5 minutes during business hours; Ann gets a text the moment a new lead comes in.",
+      "Make an offer to every qualified seller you talk to, and tag it offer-made."
     ]
   },
-  "warnings": []
+  "warnings": [
+    "ad spend sheet: skipped row \"2027-01, PPC, -\""
+  ]
 }

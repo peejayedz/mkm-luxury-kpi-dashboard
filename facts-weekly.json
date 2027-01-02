@@ -6,9 +6,9 @@
     "from_ms": 1798261200000,
     "to_ms": 1798866000000
   },
-  "computed_at_ms": 1798875596121,
-  "generated_at_ms": 1798875595985,
-  "data_as_of": "Jan 2, 2027, 2:39 AM",
+  "computed_at_ms": 1798901366950,
+  "generated_at_ms": 1798901366830,
+  "data_as_of": "Jan 2, 2027, 9:49 AM",
   "data_age_hours": 0,
   "names_and_spend_unlocked": false,
   "leads": {
@@ -159,7 +159,5 @@
       "Make an offer to every qualified seller you talk to, and tag it offer-made."
     ]
   },
-  "warnings": [
-    "ad spend sheet: skipped row \"2027-01, PPC, -\""
-  ]
+  "warnings": []
 }

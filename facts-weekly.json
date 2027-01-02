@@ -1,14 +1,14 @@
 {
   "period": {
     "mode": "weekly",
-    "label": "Dec 25, 2026 – Dec 31, 2026",
+    "label": "Dec 26, 2026 – Jan 1, 2027",
     "timezone": "US/Eastern",
-    "from_ms": 1798174800000,
-    "to_ms": 1798779600000
+    "from_ms": 1798261200000,
+    "to_ms": 1798866000000
   },
-  "computed_at_ms": 1798851409759,
-  "generated_at_ms": 1798851409651,
-  "data_as_of": "Jan 1, 2027, 7:56 PM",
+  "computed_at_ms": 1798875596121,
+  "generated_at_ms": 1798875595985,
+  "data_as_of": "Jan 2, 2027, 2:39 AM",
   "data_age_hours": 0,
   "names_and_spend_unlocked": false,
   "leads": {
